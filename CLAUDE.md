@@ -78,7 +78,17 @@ Now compute the challenge filename from their first name: lowercase, no spaces. 
 
 `github_username` gets populated in stage 04. `challenge_path` gets populated when they clone the private companion repo (also in stage 04). Both can stay `null` if the user is going solo.
 
-### Step 6: Route them to stage 01
+### Step 6: Open the booklet, then route to stage 01
+
+After writing `me.json`, attempt to open `instructions.html` in the user's default browser via the Bash tool. The booklet is the conceptual primer that pairs with the markdown curriculum. It opens once on first run, then stays available as reference.
+
+Use this cross-platform invocation (Bash will try each until one succeeds):
+
+```
+open ./instructions.html 2>/dev/null || start ./instructions.html 2>/dev/null || xdg-open ./instructions.html 2>/dev/null || echo "Could not auto-open. Please open instructions.html manually in your browser."
+```
+
+If the Bash tool isn't permissioned yet, ask the user once: "Want me to open the booklet for you? Quick visual tour of the 11 stages, opens in your browser, no install." If they say yes and approve the permission prompt, run the command. If they decline, tell them: "No problem. Open `instructions.html` in your browser whenever you want. It pairs with the curriculum stages."
 
 Then say:
 
@@ -88,7 +98,7 @@ Then say:
 >
 > If you came with a private companion repo, stage 04 will unlock it and you'll have a personal challenge waiting after stage 11. If not, the kit still works as a complete standalone tutorial.
 >
-> Open `curriculum/01-orient.md` and we'll start.
+> I just opened the Ninja Manual in your browser. Skim it if you want the vibe-y visual overview, then come back here and open `curriculum/01-orient.md`. The booklet is the spine. The markdown is where you do the actual work.
 
 ---
 

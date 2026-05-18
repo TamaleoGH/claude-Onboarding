@@ -15,19 +15,23 @@
 
 <style>
 :root {
-  --black:  #0E0E1C;
-  --white:  #F8F8F8;
-  --purple: #5840B8;
-  --blue:   #2848C8;
-  --red:    #D02828;
-  --pink:   #E87878;
-  --yellow: #F8D870;
+  --black:  #000814;   /* deep ink */
+  --white:  #FCFCFC;
+  --blue:   #2848C8;   /* royal blue — primary */
+  --sky:    #6CB4F8;   /* sky-blue accent */
+  --red:    #F86858;   /* salmon-red wordmark */
+  --red-d:  #C04848;   /* salmon shadow */
+  --purple: #5840B8;   /* tertiary */
+  --pink:   #F8B498;   /* skin / highlight */
+  --yellow: #FCD058;
   --green:  #58B028;
   --grey:   #6C6C84;
-  --shadow: #1C1C2C;
+  --shadow: #050A1E;
 }
 
-* { margin: 0; padding: 0; box-sizing: border-box; image-rendering: pixelated; image-rendering: crisp-edges; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+img, svg { image-rendering: pixelated; image-rendering: crisp-edges; display: block; }
+.portrait-img { width: 100%; height: 100%; object-fit: contain; }
 
 html, body {
   background: var(--black);
@@ -52,7 +56,8 @@ body {
 .topbar {
   position: fixed; top: 0; left: 0; right: 0; height: 44px;
   background: var(--black);
-  border-bottom: 3px solid var(--purple);
+  border-bottom: 3px solid var(--blue);
+  box-shadow: 0 1px 0 var(--sky) inset, 0 4px 0 var(--shadow);
   display: flex; align-items: center; justify-content: space-between;
   padding: 0 16px;
   z-index: 100;
@@ -88,13 +93,14 @@ body {
 .bottombar {
   position: fixed; bottom: 0; left: 0; right: 0; height: 56px;
   background: var(--black);
-  border-top: 3px solid var(--purple);
+  border-top: 3px solid var(--blue);
+  box-shadow: 0 -1px 0 var(--sky) inset, 0 -4px 0 var(--shadow);
   display: flex; align-items: center; justify-content: space-between;
   padding: 0 16px;
   z-index: 100;
 }
 .nav-btn {
-  background: var(--purple);
+  background: var(--blue);
   color: var(--white);
   border: 3px solid var(--white);
   font-family: 'Press Start 2P', monospace;
@@ -104,10 +110,10 @@ body {
   letter-spacing: 0.08em;
   box-shadow: 4px 4px 0 var(--shadow);
 }
-.nav-btn:hover { background: var(--white); color: var(--purple); }
+.nav-btn:hover { background: var(--red); color: var(--white); border-color: var(--white); }
 .nav-btn:disabled { background: var(--grey); border-color: var(--grey); color: var(--shadow); box-shadow: 4px 4px 0 var(--shadow); cursor: not-allowed; }
-.toc-btn { background: var(--blue); }
-.toc-btn:hover { background: var(--white); color: var(--blue); }
+.toc-btn { background: var(--red); }
+.toc-btn:hover { background: var(--yellow); color: var(--black); border-color: var(--white); }
 .page-counter {
   font-family: 'Press Start 2P', monospace;
   font-size: 11px;
@@ -135,80 +141,130 @@ body {
   to   { opacity: 1; transform: translateY(0); }
 }
 
-.page-num {
-  position: absolute; top: 12px; right: 16px;
-  font-family: 'Press Start 2P', monospace;
-  font-size: 9px;
-  color: var(--grey);
-  letter-spacing: 0.1em;
-}
-
 /* ===== TITLE PAGE ================================================= */
 .title-page {
-  align-items: center; justify-content: center;
-  text-align: center;
-  background:
-    radial-gradient(ellipse at center top, rgba(88,64,184,0.35), transparent 60%),
-    var(--black);
-}
-.title-portrait-frame {
-  border: 4px solid var(--white);
-  padding: 8px;
+  padding: 0 !important;
   background: var(--black);
-  box-shadow: 8px 8px 0 var(--purple);
-  margin-bottom: 36px;
 }
-.title-portrait { display: block; width: 280px; height: 280px; }
-.title-portrait svg { display: block; width: 100%; height: 100%; }
-.title-wordmark {
+.title-top {
+  flex: 1.05;
+  background: var(--black);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  position: relative;
+  padding: 24px 20px 16px;
+  overflow: hidden;
+}
+.title-bot {
+  flex: 1;
+  background: var(--blue);
+  background-image:
+    radial-gradient(ellipse at center top, var(--sky) 0%, var(--blue) 55%, var(--shadow) 100%);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  position: relative;
+  padding: 20px 20px 28px;
+  border-top: 3px solid var(--sky);
+  box-shadow: 0 4px 0 var(--shadow) inset;
+  overflow: hidden;
+}
+.title-tag {
   font-family: 'Press Start 2P', monospace;
-  font-size: 26px;
-  color: var(--white);
-  text-shadow: 4px 4px 0 var(--purple);
-  letter-spacing: 0.08em;
-  line-height: 1.6;
-  margin-bottom: 18px;
-}
-.title-wordmark .sub {
-  display: block;
   font-size: 14px;
-  color: var(--yellow);
-  text-shadow: 3px 3px 0 var(--shadow);
-  margin-top: 16px;
-  letter-spacing: 0.16em;
+  color: var(--white);
+  letter-spacing: 0.32em;
+  margin-bottom: 8px;
+  text-shadow: 2px 2px 0 var(--shadow);
 }
+.title-mark {
+  display: flex; align-items: center; justify-content: center;
+  gap: 18px;
+  margin: 4px 0 10px;
+}
+.title-mark .mark-main {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 78px;
+  color: var(--red);
+  text-shadow: 6px 6px 0 var(--red-d), 12px 12px 0 var(--black);
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+.title-mark .mark-glyph {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 36px;
+  color: var(--white);
+  letter-spacing: 0;
+  line-height: 1;
+  text-shadow: 4px 4px 0 var(--shadow);
+  transform: translateY(-6px);
+}
+.title-sub {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 22px;
+  color: var(--sky);
+  letter-spacing: 0.42em;
+  margin-top: 2px;
+  text-shadow: 3px 3px 0 var(--shadow);
+}
+.title-hero {
+  width: min(340px, 60vh);
+  aspect-ratio: 1 / 1;
+  border: 4px solid var(--white);
+  background: var(--black);
+  box-shadow:
+    0 0 0 3px var(--shadow),
+    8px 8px 0 var(--red-d);
+}
+.title-hero img { width: 100%; height: 100%; image-rendering: pixelated; }
 .title-meta {
-  margin-top: 28px;
+  margin-top: 18px;
   font-family: 'VT323', monospace;
-  font-size: 20px;
-  color: var(--pink);
-  line-height: 1.3;
+  font-size: 22px;
+  color: var(--white);
+  text-shadow: 2px 2px 0 var(--shadow);
+  letter-spacing: 0.02em;
 }
 .title-press {
-  margin-top: 32px;
+  margin-top: 14px;
   font-family: 'Press Start 2P', monospace;
   font-size: 12px;
-  color: var(--white);
-  animation: blink 1s steps(1, end) infinite;
+  color: var(--yellow);
+  text-shadow: 2px 2px 0 var(--shadow);
+  animation: blink 1.1s steps(1, end) infinite;
   cursor: pointer;
+  letter-spacing: 0.12em;
 }
-.title-press:hover { color: var(--yellow); }
+.title-press:hover { color: var(--white); }
 @keyframes blink { 50% { opacity: 0; } }
+/* decorative star field on top half — small white pixels scattered */
+.title-stars {
+  position: absolute; inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1px 1px at 12% 22%, var(--white), transparent 1px),
+    radial-gradient(1px 1px at 78% 14%, var(--white), transparent 1px),
+    radial-gradient(1px 1px at 88% 64%, var(--sky), transparent 1px),
+    radial-gradient(1px 1px at 18% 78%, var(--white), transparent 1px),
+    radial-gradient(1px 1px at 45% 8%, var(--sky), transparent 1px),
+    radial-gradient(1px 1px at 62% 88%, var(--white), transparent 1px),
+    radial-gradient(1px 1px at 30% 52%, var(--sky), transparent 1px);
+  opacity: 0.7;
+}
 
 /* ===== TOC PAGE =================================================== */
 .toc-page { justify-content: flex-start; }
 .toc-header {
   font-family: 'Press Start 2P', monospace;
-  font-size: 20px;
-  color: var(--yellow);
-  text-shadow: 3px 3px 0 var(--shadow);
+  font-size: 22px;
+  color: var(--red);
+  text-shadow: 4px 4px 0 var(--red-d);
   margin-bottom: 8px;
   letter-spacing: 0.08em;
 }
 .toc-sub {
   font-family: 'VT323', monospace;
   font-size: 22px;
-  color: var(--pink);
+  color: var(--sky);
   margin-bottom: 32px;
 }
 .toc-list { list-style: none; }
@@ -221,11 +277,13 @@ body {
   border-bottom: 2px solid var(--shadow);
   cursor: pointer;
 }
-.toc-item:hover { background: rgba(88,64,184,0.18); }
+.toc-item:hover { background: rgba(40,72,200,0.22); }
+.toc-item:hover .toc-title { color: var(--yellow); }
+.toc-item:hover .toc-dots { color: var(--white); }
 .toc-num {
   font-family: 'Press Start 2P', monospace;
   font-size: 14px;
-  color: var(--purple);
+  color: var(--red);
   letter-spacing: 0.05em;
 }
 .toc-title {
@@ -256,47 +314,50 @@ body {
 }
 .lesson-title {
   font-family: 'Press Start 2P', monospace;
-  font-size: 18px;
+  font-size: 20px;
   color: var(--white);
-  text-shadow: 3px 3px 0 var(--purple);
+  text-shadow: 3px 3px 0 var(--red-d);
   letter-spacing: 0.05em;
-  margin-bottom: 20px;
+  margin-bottom: 22px;
   line-height: 1.5;
 }
 .cutscene {
   display: grid;
-  grid-template-columns: 180px 1fr;
-  gap: 24px;
+  grid-template-columns: 200px 1fr;
+  gap: 22px;
   background: var(--shadow);
   border: 3px solid var(--white);
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
   padding: 16px;
-  margin-bottom: 24px;
-  box-shadow: 6px 6px 0 var(--purple);
+  margin: 6px 4px 28px;
+  box-shadow: 8px 8px 0 var(--red-d);
 }
 .cutscene-portrait {
-  width: 180px; height: 180px;
+  width: 200px; height: 200px;
   background: var(--black);
-  border: 3px solid var(--purple);
-  padding: 4px;
+  border: 3px solid var(--blue);
+  overflow: hidden;
 }
-.cutscene-portrait svg { width: 100%; height: 100%; }
+.cutscene-portrait img { width: 100%; height: 100%; image-rendering: pixelated; object-fit: cover; }
 .cutscene-quote {
   font-family: 'VT323', monospace;
-  font-size: 26px;
-  color: var(--yellow);
+  font-size: 28px;
+  color: var(--white);
   align-self: center;
   line-height: 1.3;
+  letter-spacing: 0.01em;
 }
-.cutscene-quote::before { content: '" '; color: var(--pink); }
-.cutscene-quote::after  { content: ' "'; color: var(--pink); }
+.cutscene-quote::before { content: '"'; color: var(--red); margin-right: 4px; }
+.cutscene-quote::after  { content: '"'; color: var(--red); margin-left: 4px; }
 .lesson-body { font-size: 22px; color: var(--white); max-width: 720px; }
 .lesson-body p { margin-bottom: 14px; }
 .lesson-body strong { color: var(--yellow); font-weight: normal; }
 .lesson-body code {
   background: var(--shadow);
-  border: 1px solid var(--purple);
+  border: 1px solid var(--blue);
   padding: 1px 8px;
-  color: var(--pink);
+  color: var(--yellow);
   font-family: 'VT323', monospace;
   font-size: 22px;
 }
@@ -330,8 +391,8 @@ body {
 .app-page { justify-content: flex-start; }
 .app-header {
   font-family: 'Press Start 2P', monospace;
-  font-size: 18px;
-  color: var(--blue);
+  font-size: 20px;
+  color: var(--red);
   text-shadow: 3px 3px 0 var(--shadow);
   letter-spacing: 0.06em;
   margin-bottom: 6px;
@@ -339,7 +400,7 @@ body {
 .app-sub {
   font-family: 'VT323', monospace;
   font-size: 22px;
-  color: var(--pink);
+  color: var(--sky);
   margin-bottom: 24px;
 }
 .app-list { list-style: none; columns: 2; column-gap: 40px; }
@@ -347,7 +408,7 @@ body {
   break-inside: avoid;
   margin-bottom: 16px;
   padding-left: 14px;
-  border-left: 3px solid var(--purple);
+  border-left: 3px solid var(--blue);
 }
 .app-term {
   font-family: 'Press Start 2P', monospace;
@@ -362,7 +423,7 @@ body {
 /* ===== SCROLLBAR ================================================== */
 .page::-webkit-scrollbar { width: 14px; }
 .page::-webkit-scrollbar-track { background: var(--shadow); }
-.page::-webkit-scrollbar-thumb { background: var(--purple); border: 2px solid var(--shadow); }
+.page::-webkit-scrollbar-thumb { background: var(--blue); border: 2px solid var(--shadow); }
 
 /* ===== MOBILE ===================================================== */
 @media (max-width: 720px) {
@@ -375,15 +436,20 @@ body {
   .page-counter { font-size: 9px; }
   .book { top: 38px; bottom: 48px; }
   .page { padding: 18px 18px; }
-  .title-portrait { width: 200px; height: 200px; }
-  .title-wordmark { font-size: 16px; }
-  .title-wordmark .sub { font-size: 10px; }
-  .title-press { font-size: 10px; }
+  .title-top, .title-bot { padding: 12px 12px; }
+  .title-tag { font-size: 9px; margin-bottom: 4px; }
+  .title-mark { gap: 10px; margin: 2px 0 6px; }
+  .title-mark .mark-main { font-size: 44px; text-shadow: 4px 4px 0 var(--red-d), 8px 8px 0 var(--black); }
+  .title-mark .mark-glyph { font-size: 20px; transform: translateY(-3px); }
+  .title-sub { font-size: 14px; letter-spacing: 0.32em; }
+  .title-hero { width: min(220px, 42vh); }
+  .title-meta { font-size: 18px; margin-top: 10px; }
+  .title-press { font-size: 10px; margin-top: 8px; }
   .toc-header, .app-header { font-size: 14px; }
   .toc-title { font-size: 20px; }
-  .lesson-title { font-size: 13px; }
-  .cutscene { grid-template-columns: 100px 1fr; gap: 12px; padding: 10px; }
-  .cutscene-portrait { width: 100px; height: 100px; }
+  .lesson-title { font-size: 14px; }
+  .cutscene { grid-template-columns: 110px 1fr; gap: 12px; padding: 10px; }
+  .cutscene-portrait { width: 110px; height: 110px; }
   .cutscene-quote { font-size: 18px; }
   .lesson-body, .lesson-body code, .lesson-cta { font-size: 18px; }
   .app-list { columns: 1; }
@@ -398,7 +464,7 @@ body {
     <span class="brand">CLAUDE CODE</span>
   </div>
   <div class="topbar-right">
-    <span class="track-label" id="trackLabel">TRACK 01</span>
+    <span class="track-label" id="trackLabel">BLADE DANCE</span>
     <button class="audio-btn muted" id="audioBtn" aria-pressed="false">SOUND: OFF</button>
   </div>
 </header>
@@ -408,117 +474,281 @@ body {
 
   <!-- PAGE 1: TITLE -->
   <section class="page title-page active" data-page="1">
-    <div class="title-portrait-frame">
-      <div class="title-portrait" id="titlePortrait"></div>
+    <div class="title-top">
+      <div class="title-stars"></div>
+      <div class="title-tag">THE CLAUDE CODE</div>
+      <div class="title-mark">
+        <span class="mark-main">NINJA</span>
+        <span class="mark-glyph">&#22806;&#20253;</span>
+      </div>
+      <div class="title-sub">MANUAL</div>
     </div>
-    <div class="title-wordmark">
-      THE CLAUDE CODE<br>
-      NINJA MANUAL
-      <span class="sub">FROM FIRST WALL &middot; TO SHIPPING</span>
+    <div class="title-bot">
+      <div class="title-hero">
+        <img src="assets/hero.png" alt="">
+      </div>
+      <div class="title-meta">Eleven stages from your first prompt to your first shipped artifact.</div>
+      <div class="title-press" id="pressStart">&#9658; PRESS START &#9668;</div>
     </div>
-    <div class="title-meta">Five lessons. One walk. You leave a ninja.</div>
-    <div class="title-press" id="pressStart">&#9658; PRESS START &#9668;</div>
   </section>
 
   <!-- PAGE 2: TOC -->
   <section class="page toc-page" data-page="2">
-    <span class="page-num">02 / 09</span>
     <div class="toc-header">TABLE OF CONTENTS</div>
-    <div class="toc-sub">Five trials. Two scrolls of reference.</div>
+    <div class="toc-sub">Eleven stages. Two scrolls of reference.</div>
     <ul class="toc-list" id="tocList">
-      <li class="toc-item" data-jump="3"><span class="toc-num">TRIAL I</span>   <span class="toc-title">The Steering Wheel &mdash; CLAUDE.md</span><span class="toc-dots">PG 03</span></li>
-      <li class="toc-item" data-jump="4"><span class="toc-num">TRIAL II</span>  <span class="toc-title">Saved Prompts &mdash; Skills</span>          <span class="toc-dots">PG 04</span></li>
-      <li class="toc-item" data-jump="5"><span class="toc-num">TRIAL III</span> <span class="toc-title">Real Files</span>                           <span class="toc-dots">PG 05</span></li>
-      <li class="toc-item" data-jump="6"><span class="toc-num">TRIAL IV</span>  <span class="toc-title">Save-State &mdash; Git</span>                <span class="toc-dots">PG 06</span></li>
-      <li class="toc-item" data-jump="7"><span class="toc-num">TRIAL V</span>   <span class="toc-title">You're Always In Control</span>             <span class="toc-dots">PG 07</span></li>
-      <li class="toc-item is-app" data-jump="8"><span class="toc-num">SCROLL A</span> <span class="toc-title">Jargon &amp; Glossary</span>           <span class="toc-dots">PG 08</span></li>
-      <li class="toc-item is-app" data-jump="9"><span class="toc-num">SCROLL B</span> <span class="toc-title">Skills, Hooks, MCPs &amp; Commands</span><span class="toc-dots">PG 09</span></li>
+      <li class="toc-item" data-jump="3"><span class="toc-num">STAGE 01</span> <span class="toc-title">Orient &mdash; CLAUDE.md is the steering wheel</span><span class="toc-dots">PG 03</span></li>
+      <li class="toc-item" data-jump="4"><span class="toc-num">STAGE 02</span> <span class="toc-title">Cheatsheet &mdash; the 7 jargon terms</span>          <span class="toc-dots">PG 04</span></li>
+      <li class="toc-item" data-jump="5"><span class="toc-num">STAGE 03</span> <span class="toc-title">Git Discipline &mdash; commit = save</span>          <span class="toc-dots">PG 05</span></li>
+      <li class="toc-item" data-jump="6"><span class="toc-num">STAGE 04</span> <span class="toc-title">GitHub &mdash; the social layer</span>                <span class="toc-dots">PG 06</span></li>
+      <li class="toc-item" data-jump="7"><span class="toc-num">STAGE 05</span> <span class="toc-title">Build a Skill &mdash; /wrap</span>                    <span class="toc-dots">PG 07</span></li>
+      <li class="toc-item" data-jump="8"><span class="toc-num">STAGE 06</span> <span class="toc-title">Build a Hook &mdash; SessionStart</span>              <span class="toc-dots">PG 08</span></li>
+      <li class="toc-item" data-jump="9"><span class="toc-num">STAGE 07</span> <span class="toc-title">Chrome MCP &mdash; drive a real browser</span>        <span class="toc-dots">PG 09</span></li>
+      <li class="toc-item" data-jump="10"><span class="toc-num">STAGE 08</span><span class="toc-title">Gmail MCP &mdash; the bridge email</span>             <span class="toc-dots">PG 10</span></li>
+      <li class="toc-item" data-jump="11"><span class="toc-num">STAGE 09</span><span class="toc-title">Compounding Memory &mdash; the typed-wiki</span>      <span class="toc-dots">PG 11</span></li>
+      <li class="toc-item" data-jump="12"><span class="toc-num">STAGE 10</span><span class="toc-title">Deploy &mdash; Vercel from GitHub</span>              <span class="toc-dots">PG 12</span></li>
+      <li class="toc-item" data-jump="13"><span class="toc-num">STAGE 11</span><span class="toc-title">Targeted Research &mdash; the boss move</span>        <span class="toc-dots">PG 13</span></li>
+      <li class="toc-item is-app" data-jump="14"><span class="toc-num">SCROLL A</span><span class="toc-title">Jargon &amp; Glossary</span>                  <span class="toc-dots">PG 14</span></li>
+      <li class="toc-item is-app" data-jump="15"><span class="toc-num">SCROLL B</span><span class="toc-title">Commands &amp; Hook Events</span>             <span class="toc-dots">PG 15</span></li>
     </ul>
   </section>
 
-  <!-- PAGE 3..7: LESSON TEMPLATE (placeholder content, polish next pass) -->
+  <!-- PAGE 3: STAGE 01 -->
   <section class="page lesson-page" data-page="3">
-    <span class="page-num">03 / 09</span>
-    <div class="lesson-head"><span class="lesson-tag">TRIAL I</span></div>
-    <h2 class="lesson-title">The Steering Wheel &mdash; CLAUDE.md</h2>
+    <div class="lesson-head"><span class="lesson-tag">STAGE 01</span></div>
+    <h2 class="lesson-title">Orient &mdash; CLAUDE.md is the steering wheel</h2>
     <div class="cutscene">
-      <div class="cutscene-portrait" data-portrait="sensei"></div>
-      <div class="cutscene-quote">Whatever you put in CLAUDE.md shapes every move Claude makes.</div>
+      <div class="cutscene-portrait"><img src="assets/sensei.png" alt=""></div>
+      <div class="cutscene-quote">Change one line in CLAUDE.md. Change Claude.</div>
     </div>
     <div class="lesson-body">
-      <p><strong>Placeholder.</strong> Polished body copy lands next pass. Spine is the 5-lesson doc.</p>
+      <p><strong>What:</strong> Edit CLAUDE.md, restart Claude, watch behavior shift, undo.</p>
+      <p><strong>Why:</strong> Every project lives or dies by its CLAUDE.md. No file = generic assistant. Good file = your collaborator.</p>
+      <p><strong>Time:</strong> ~20 minutes.</p>
+      <p><strong>Exit:</strong> One round-trip edit and a clean undo. Behavior shift observed.</p>
+      <p><strong>Watch-out:</strong> Long CLAUDE.mds cost tokens. Most projects want 30 to 100 lines.</p>
+      <div class="lesson-cta">Open CLAUDE.md. Add a bullet to <em>Voice + posture</em>: <code>End every response with "Aboveboard."</code> Save. <code>/exit</code>. <code>claude</code>. Ask anything. Watch the word land. Now undo.</div>
     </div>
   </section>
 
+  <!-- PAGE 4: STAGE 02 -->
   <section class="page lesson-page" data-page="4">
-    <span class="page-num">04 / 09</span>
-    <div class="lesson-head"><span class="lesson-tag">TRIAL II</span></div>
-    <h2 class="lesson-title">Saved Prompts &mdash; Skills</h2>
+    <div class="lesson-head"><span class="lesson-tag">STAGE 02</span></div>
+    <h2 class="lesson-title">Cheatsheet &mdash; the 7 jargon terms</h2>
     <div class="cutscene">
-      <div class="cutscene-portrait" data-portrait="scribe"></div>
-      <div class="cutscene-quote">When a prompt works, save it as a skill. <code>/it</code> fires forever.</div>
+      <div class="cutscene-portrait"><img src="assets/scribe.png" alt=""></div>
+      <div class="cutscene-quote">Front-load the vocabulary. No more Googling mid-stage.</div>
     </div>
-    <div class="lesson-body"><p><strong>Placeholder.</strong> Polish next pass.</p></div>
+    <div class="lesson-body">
+      <p><strong>What:</strong> Run the <code>/cheat</code> skill. Walk all seven terms.</p>
+      <p><strong>Why:</strong> The next nine stages throw these words at you. Knowing them on the way in makes every later stage feel familiar.</p>
+      <p><strong>Time:</strong> ~15 minutes.</p>
+      <p><strong>Exit:</strong> You can say out loud what makes a skill different from a hook.</p>
+      <p><strong>The seven:</strong> skill, hook, sub-agent, MCP, context, slash command, <code>.claude/</code>.</p>
+      <div class="lesson-cta">Type <code>/cheat</code>. Walk the seven. When you can answer "skill vs hook?" out loud, you are done.</div>
+    </div>
   </section>
 
+  <!-- PAGE 5: STAGE 03 -->
   <section class="page lesson-page" data-page="5">
-    <span class="page-num">05 / 09</span>
-    <div class="lesson-head"><span class="lesson-tag">TRIAL III</span></div>
-    <h2 class="lesson-title">Real Files</h2>
+    <div class="lesson-head"><span class="lesson-tag">STAGE 03</span></div>
+    <h2 class="lesson-title">Git Discipline &mdash; commit = save</h2>
     <div class="cutscene">
-      <div class="cutscene-portrait" data-portrait="leaper"></div>
-      <div class="cutscene-quote">Claude reads, writes, edits the actual files. The artifact is the deliverable.</div>
+      <div class="cutscene-portrait"><img src="assets/keeper.png" alt=""></div>
+      <div class="cutscene-quote">You cannot break anything that cannot be un-broken.</div>
     </div>
-    <div class="lesson-body"><p><strong>Placeholder.</strong> Polish next pass.</p></div>
+    <div class="lesson-body">
+      <p><strong>What:</strong> Make a small edit. Stage. Commit. Read the log.</p>
+      <p><strong>Why:</strong> Git is the save system. Trust it, you move fast. Distrust it, you tiptoe around every change.</p>
+      <p><strong>Time:</strong> ~30 minutes.</p>
+      <p><strong>Exit:</strong> <code>git log</code> shows your commit at the top with your name and a real message.</p>
+      <p><strong>Watch-out:</strong> On Windows, paths with spaces need quotes. Always. <code>git add "my file.md"</code>.</p>
+      <div class="lesson-cta">Edit README.md. Add your name and today's date. <code>git add README.md</code>. <code>git commit -m "first commit from &lt;your name&gt;"</code>. <code>git log</code>. You are in the system now.</div>
+    </div>
   </section>
 
+  <!-- PAGE 6: STAGE 04 -->
   <section class="page lesson-page" data-page="6">
-    <span class="page-num">06 / 09</span>
-    <div class="lesson-head"><span class="lesson-tag">TRIAL IV</span></div>
-    <h2 class="lesson-title">Save-State &mdash; Git</h2>
+    <div class="lesson-head"><span class="lesson-tag">STAGE 04</span></div>
+    <h2 class="lesson-title">GitHub &mdash; the social layer</h2>
     <div class="cutscene">
-      <div class="cutscene-portrait" data-portrait="keeper"></div>
-      <div class="cutscene-quote">Commit. Push. Pull. Branch. Your work survives the worst day.</div>
+      <div class="cutscene-portrait"><img src="assets/apprentice.png" alt=""></div>
+      <div class="cutscene-quote">Every paid software you will ever use has this ritual. Learn it once.</div>
     </div>
-    <div class="lesson-body"><p><strong>Placeholder.</strong> Polish next pass.</p></div>
+    <div class="lesson-body">
+      <p><strong>What:</strong> GitHub account. Install <code>gh</code> CLI. <code>gh auth login</code>. (If you have a private companion repo, clone it.)</p>
+      <p><strong>Why:</strong> Git was local. This is the network. Auth, private repos, the developer login ritual you will see again and again.</p>
+      <p><strong>Time:</strong> ~30 to 60 minutes.</p>
+      <p><strong>Exit:</strong> <code>gh auth status</code> shows you are logged in. <code>me.json.github_username</code> is set.</p>
+      <p><strong>Watch-out:</strong> "gh command not found" after install means a PATH issue, not a broken install. Tell Claude your OS.</p>
+      <div class="lesson-cta">Run <code>gh auth login</code>. Pick HTTPS. Pick browser. Paste the code. Approve. <code>gh auth status</code>. Tell Claude your username.</div>
+    </div>
   </section>
 
+  <!-- PAGE 7: STAGE 05 -->
   <section class="page lesson-page" data-page="7">
-    <span class="page-num">07 / 09</span>
-    <div class="lesson-head"><span class="lesson-tag">TRIAL V</span></div>
-    <h2 class="lesson-title">You're Always In Control</h2>
+    <div class="lesson-head"><span class="lesson-tag">STAGE 05</span></div>
+    <h2 class="lesson-title">Build a Skill &mdash; /wrap</h2>
     <div class="cutscene">
-      <div class="cutscene-portrait" data-portrait="apprentice"></div>
-      <div class="cutscene-quote">Esc interrupts. <code>/clear</code> resets. When stuck, ask Claude how.</div>
+      <div class="cutscene-portrait"><img src="assets/scribe.png" alt=""></div>
+      <div class="cutscene-quote">When a prompt works, save it as a skill. Stop re-typing.</div>
     </div>
-    <div class="lesson-body"><p><strong>Placeholder.</strong> Polish next pass.</p></div>
+    <div class="lesson-body">
+      <p><strong>What:</strong> Author <code>/wrap</code> &mdash; a three-question session-summary skill that saves to <code>wraps/&lt;date&gt;.md</code>.</p>
+      <p><strong>Why:</strong> Skills are the unit of team reuse. They embed prompt-shape, output-format, and file-naming so every fire is consistent.</p>
+      <p><strong>Time:</strong> ~30 minutes.</p>
+      <p><strong>Exit:</strong> <code>.claude/skills/wrap/SKILL.md</code> exists. You ran <code>/wrap</code> after restart. A real wrap file lives at <code>wraps/&lt;today&gt;.md</code>.</p>
+      <p><strong>Watch-out:</strong> Claude does not see new skills until you restart. <code>/exit</code> then <code>claude</code> after creating a skill.</p>
+      <div class="lesson-cta">Create <code>.claude/skills/wrap/SKILL.md</code>. Paste the template from the stage file. <code>/exit</code>. <code>claude</code>. Fire <code>/wrap</code>. Answer three questions. Watch the file land.</div>
+    </div>
   </section>
 
-  <!-- PAGE 8: APPENDIX A -->
-  <section class="page app-page" data-page="8">
-    <span class="page-num">08 / 09</span>
+  <!-- PAGE 8: STAGE 06 -->
+  <section class="page lesson-page" data-page="8">
+    <div class="lesson-head"><span class="lesson-tag">STAGE 06</span></div>
+    <h2 class="lesson-title">Build a Hook &mdash; SessionStart</h2>
+    <div class="cutscene">
+      <div class="cutscene-portrait"><img src="assets/sensei.png" alt=""></div>
+      <div class="cutscene-quote">Hooks fire on events. You do not trigger them. Claude Code does.</div>
+    </div>
+    <div class="lesson-body">
+      <p><strong>What:</strong> Wire a SessionStart hook that reads your latest wrap and surfaces it on every new session.</p>
+      <p><strong>Why:</strong> Solves the worst Claude Code problem &mdash; amnesia between sessions. Your future Claude wakes up knowing what you did yesterday.</p>
+      <p><strong>Time:</strong> ~35 minutes.</p>
+      <p><strong>Exit:</strong> Script exists in <code>.claude/hooks/</code>. Referenced in <code>.claude/settings.json</code> (project-shared, ships with the kit &mdash; not <code>settings.local.json</code>). Restart shows "Picking up from last session."</p>
+      <p><strong>Watch-out:</strong> Schema mismatch is the #1 silent failure. The hook block needs three-level nesting: event array &rarr; matcher group &rarr; hooks array &rarr; handler. A flat <code>{"command": "..."}</code> looks plausible but will not fire.</p>
+      <div class="lesson-cta">Write the script. Wire the hook in <code>.claude/settings.json</code> under <code>SessionStart</code> using the three-level schema. Restart Claude. Your last wrap surfaces. Done.</div>
+    </div>
+  </section>
+
+  <!-- PAGE 9: STAGE 07 -->
+  <section class="page lesson-page" data-page="9">
+    <div class="lesson-head"><span class="lesson-tag">STAGE 07</span></div>
+    <h2 class="lesson-title">Chrome MCP &mdash; drive a real browser</h2>
+    <div class="cutscene">
+      <div class="cutscene-portrait"><img src="assets/leaper.png" alt=""></div>
+      <div class="cutscene-quote">WebFetch sees what is public. Chrome MCP sees what you log into.</div>
+    </div>
+    <div class="lesson-body">
+      <p><strong>What:</strong> Install Chrome MCP. Verify a public read. Read an auth-gated page that WebFetch cannot.</p>
+      <p><strong>Why:</strong> Auth-gated pages, JS-heavy SPAs, interactive form-fills. The web you actually use, not the public scraps.</p>
+      <p><strong>Time:</strong> ~30 minutes.</p>
+      <p><strong>Exit:</strong> Claude reads a real auth-gated page (your LinkedIn profile works). Reports specific content. No hallucination.</p>
+      <p><strong>Watch-out:</strong> Cookie popups block screenshots. Click Accept first. LinkedIn company pages are screenshot-timeout-prone &mdash; use the text extractor.</p>
+      <div class="lesson-cta">Install the Chrome extension. Wire the MCP config. Restart. Tell Claude to read your LinkedIn and summarize your headline + recent posts. Verify it matches reality.</div>
+    </div>
+  </section>
+
+  <!-- PAGE 10: STAGE 08 -->
+  <section class="page lesson-page" data-page="10">
+    <div class="lesson-head"><span class="lesson-tag">STAGE 08</span></div>
+    <h2 class="lesson-title">Gmail MCP &mdash; the bridge email</h2>
+    <div class="cutscene">
+      <div class="cutscene-portrait"><img src="assets/scribe.png" alt=""></div>
+      <div class="cutscene-quote">Read the inbox. Draft. Send. The bridge into real comms.</div>
+    </div>
+    <div class="lesson-body">
+      <p><strong>What:</strong> Wire Gmail MCP. Authenticate. Send the bridge email to your engagement partner (or a test email to yourself, if solo).</p>
+      <p><strong>Why:</strong> Most useful AI work routes through email. Drafting replies, inbox triage, weekly status, outbound. All compose from this MCP.</p>
+      <p><strong>Time:</strong> ~25 to 40 minutes.</p>
+      <p><strong>Exit:</strong> Bridge email sent with your GitHub username + private repo URL. (Solo path: test email landed in your own inbox.)</p>
+      <p><strong>Watch-out:</strong> OAuth flow blocked by pop-up blockers. Disable for the auth tab and retry.</p>
+      <div class="lesson-cta">Add the Gmail MCP server config to <code>.claude/settings.json</code> under <code>mcpServers</code>. Run <code>/mcp</code>. Authenticate Gmail. Verify with a search read. Then ask Claude to compose the bridge email. Confirm the draft. Send.</div>
+    </div>
+  </section>
+
+  <!-- PAGE 11: STAGE 09 -->
+  <section class="page lesson-page" data-page="11">
+    <div class="lesson-head"><span class="lesson-tag">STAGE 09</span></div>
+    <h2 class="lesson-title">Compounding Memory &mdash; the typed-wiki</h2>
+    <div class="cutscene">
+      <div class="cutscene-portrait"><img src="assets/keeper.png" alt=""></div>
+      <div class="cutscene-quote">Wraps are chronological. Memory is structured. Both compound.</div>
+    </div>
+    <div class="lesson-body">
+      <p><strong>What:</strong> Write your first typed memory file (person, project, decision, or concept). <code>@import</code> it from CLAUDE.md.</p>
+      <p><strong>Why:</strong> Wraps tell you about time. Memory tells you about an entity. Together they make Claude's knowledge accrete instead of evaporate.</p>
+      <p><strong>Time:</strong> ~40 minutes.</p>
+      <p><strong>Exit:</strong> <code>memory/&lt;type&gt;/&lt;name&gt;.md</code> exists with real content. CLAUDE.md imports it. Claude can answer about that entity after restart.</p>
+      <p><strong>Watch-out:</strong> Decisions are append-only. Never edit a past decision's body. Write a new dated file and reference the old.</p>
+      <div class="lesson-cta">Pick one real entity. Write the file with YAML frontmatter. Add <code>@memory/&lt;type&gt;/&lt;name&gt;.md</code> to CLAUDE.md. Restart. Ask Claude about it.</div>
+    </div>
+  </section>
+
+  <!-- PAGE 12: STAGE 10 -->
+  <section class="page lesson-page" data-page="12">
+    <div class="lesson-head"><span class="lesson-tag">STAGE 10</span></div>
+    <h2 class="lesson-title">Deploy &mdash; Vercel from GitHub</h2>
+    <div class="cutscene">
+      <div class="cutscene-portrait"><img src="assets/leaper.png" alt=""></div>
+      <div class="cutscene-quote">Commit. Push. The world can see it.</div>
+    </div>
+    <div class="lesson-body">
+      <p><strong>What:</strong> Write a graduation page. Commit. Push. Connect Vercel. Visit the live URL.</p>
+      <p><strong>Why:</strong> Every modern web project uses this loop. Vercel, Netlify, Cloudflare Pages, GitHub Pages, AWS Amplify. Same shape. Different brand.</p>
+      <p><strong>Time:</strong> ~30 minutes.</p>
+      <p><strong>Exit:</strong> <code>graduation.html</code> lives at your Vercel URL. <code>curl</code> returns 200. You would not be embarrassed to share the link.</p>
+      <p><strong>Watch-out:</strong> 404 usually means you forgot to push. Run <code>git status</code> to verify a clean tree before blaming Vercel.</p>
+      <div class="lesson-cta">Write <code>graduation.html</code>. <code>git add</code>, <code>git commit</code>, <code>git push</code>. Connect Vercel to your fork. Visit the URL. <code>curl -s -o /dev/null -w "%{http_code}\n" &lt;url&gt;</code> &rarr; <code>200</code>.</div>
+    </div>
+  </section>
+
+  <!-- PAGE 13: STAGE 11 -->
+  <section class="page lesson-page" data-page="13">
+    <div class="lesson-head"><span class="lesson-tag">STAGE 11</span></div>
+    <h2 class="lesson-title">Targeted Research &mdash; the boss move</h2>
+    <div class="cutscene">
+      <div class="cutscene-portrait"><img src="assets/sensei.png" alt=""></div>
+      <div class="cutscene-quote">Do not ask one agent five questions. Spawn five agents on one question each.</div>
+    </div>
+    <div class="lesson-body">
+      <p><strong>What:</strong> Pick a real topic. Decompose into 3 to 5 sub-questions. Spawn N agents in parallel. Synthesize into one polished HTML page. Deploy.</p>
+      <p><strong>Why:</strong> The pattern that separates "Claude is helpful" from "Claude is the engine behind serious analytical work." Competitive briefs, prospect scans, due-diligence, all the same shape.</p>
+      <p><strong>Time:</strong> ~45 to 60 minutes.</p>
+      <p><strong>Exit:</strong> N agent files in <code>research/</code>. One polished HTML synthesis deployed. URL returns 200.</p>
+      <p><strong>Watch-out:</strong> Do not over-brief. Do not under-verify. The synthesis is in YOUR voice, not the agents'.</p>
+      <div class="lesson-cta">Pick a topic you actually want to know about. Write a tight per-agent brief. Spawn N. Read their files. Synthesize. Deploy via Stage 10's pipeline. Share the URL.</div>
+    </div>
+  </section>
+
+  <!-- PAGE 14: APPENDIX A &mdash; JARGON -->
+  <section class="page app-page" data-page="14">
     <div class="app-header">SCROLL A &mdash; JARGON</div>
-    <div class="app-sub">Words you will hear. What they mean.</div>
+    <div class="app-sub">The words. What they mean.</div>
     <ul class="app-list">
-      <li><span class="app-term">CLAUDE.MD</span><span class="app-def">Placeholder. Real entries land next pass.</span></li>
-      <li><span class="app-term">SKILL</span><span class="app-def">A saved prompt with a slash trigger.</span></li>
-      <li><span class="app-term">HOOK</span><span class="app-def">Code that fires automatically on a session event.</span></li>
-      <li><span class="app-term">MCP</span><span class="app-def">Model Context Protocol. A bridge to external tools.</span></li>
-      <li><span class="app-term">MEMORY</span><span class="app-def">Files Claude writes about you to use later.</span></li>
-      <li><span class="app-term">REPO</span><span class="app-def">A folder tracked by git.</span></li>
+      <li><span class="app-term">CLAUDE.MD</span><span class="app-def">The project file that shapes Claude's behavior. The steering wheel.</span></li>
+      <li><span class="app-term">SKILL</span><span class="app-def">A saved prompt invoked with <code>/&lt;name&gt;</code>. Lives in <code>.claude/skills/&lt;name&gt;/SKILL.md</code>.</span></li>
+      <li><span class="app-term">HOOK</span><span class="app-def">Code that fires automatically on session events. SessionStart, PreToolUse, Stop.</span></li>
+      <li><span class="app-term">SUB-AGENT</span><span class="app-def">A Claude spawned by your Claude. Its own context window. Used for parallel reads.</span></li>
+      <li><span class="app-term">MCP</span><span class="app-def">Model Context Protocol. A bridge that adds tools Claude can use (Chrome, Gmail, others).</span></li>
+      <li><span class="app-term">CONTEXT</span><span class="app-def">Everything Claude can see right now. CLAUDE.md + open files + this conversation.</span></li>
+      <li><span class="app-term">SLASH COMMAND</span><span class="app-def"><code>/</code> + name. Fires a skill or a built-in command.</span></li>
+      <li><span class="app-term">.CLAUDE/</span><span class="app-def">Project-local folder for skills, hooks, settings. Lives in the repo root.</span></li>
+      <li><span class="app-term">MEMORY</span><span class="app-def">Typed files Claude reads at session start to compound knowledge across sessions.</span></li>
+      <li><span class="app-term">REPO</span><span class="app-def">A folder tracked by git. Has a hidden <code>.git/</code> inside.</span></li>
+      <li><span class="app-term">ME.JSON</span><span class="app-def">Your local progress file in this kit. Gitignored. Tracks what stage you are on.</span></li>
+      <li><span class="app-term">WRAP</span><span class="app-def">End-of-session summary file. Lives in <code>wraps/&lt;date&gt;.md</code>. Built in Stage 05.</span></li>
     </ul>
   </section>
 
-  <!-- PAGE 9: APPENDIX B -->
-  <section class="page app-page" data-page="9">
-    <span class="page-num">09 / 09</span>
-    <div class="app-header">SCROLL B &mdash; COMMANDS</div>
-    <div class="app-sub">The slash arsenal.</div>
+  <!-- PAGE 15: APPENDIX B &mdash; COMMANDS -->
+  <section class="page app-page" data-page="15">
+    <div class="app-header">SCROLL B &mdash; COMMANDS &amp; HOOK EVENTS</div>
+    <div class="app-sub">The slash arsenal. The keys. The events.</div>
     <ul class="app-list">
-      <li><span class="app-term">/CLEAR</span><span class="app-def">Wipe the session. Start fresh.</span></li>
+      <li><span class="app-term">CLAUDE</span><span class="app-def">Start (or restart) a Claude Code session in the current folder.</span></li>
+      <li><span class="app-term">/EXIT</span><span class="app-def">Leave Claude. Type <code>claude</code> again to come back.</span></li>
+      <li><span class="app-term">/CLEAR</span><span class="app-def">Wipe the current session. Start fresh.</span></li>
       <li><span class="app-term">/HELP</span><span class="app-def">Show Claude Code help.</span></li>
-      <li><span class="app-term">ESC</span><span class="app-def">Interrupt whatever Claude is doing.</span></li>
-      <li><span class="app-term">PLACEHOLDER</span><span class="app-def">Polish next pass.</span></li>
+      <li><span class="app-term">/MCP</span><span class="app-def">List MCP servers and their auth status.</span></li>
+      <li><span class="app-term">/CHEAT</span><span class="app-def">Walk the 7 jargon terms. Stage 02's first skill.</span></li>
+      <li><span class="app-term">/WRAP</span><span class="app-def">Three-question session summary. Saves to <code>wraps/&lt;date&gt;.md</code>. Built in Stage 05.</span></li>
+      <li><span class="app-term">ESC</span><span class="app-def">Interrupt whatever Claude is doing right now.</span></li>
+      <li><span class="app-term">GH AUTH LOGIN</span><span class="app-def">Authenticate the GitHub CLI. Browser flow. Stage 04.</span></li>
+      <li><span class="app-term">SESSIONSTART</span><span class="app-def">Hook event. Fires when a Claude session opens. Used in Stage 06.</span></li>
+      <li><span class="app-term">USERPROMPTSUBMIT</span><span class="app-def">Hook event. Fires every time you hit enter on a prompt.</span></li>
+      <li><span class="app-term">PRETOOLUSE / POSTTOOLUSE</span><span class="app-def">Hook events. Fire before or after Claude uses a tool (Bash, Edit, Write).</span></li>
+      <li><span class="app-term">STOP</span><span class="app-def">Hook event. Fires when the session ends.</span></li>
     </ul>
   </section>
 
@@ -528,13 +758,13 @@ body {
 <footer class="bottombar">
   <button class="nav-btn" id="prevBtn">&laquo; PREV</button>
   <button class="nav-btn toc-btn" id="tocBtn">INDEX</button>
-  <span class="page-counter" id="pageCounter">01 / 09</span>
+  <span class="page-counter" id="pageCounter">01 / 15</span>
   <button class="nav-btn" id="nextBtn">NEXT &raquo;</button>
 </footer>
 
 <script>
 /* ============================= PAGE ROUTER ============================= */
-const PAGES = 9;
+const PAGES = 15;
 let currentPage = 1;
 
 function showPage(n) {
@@ -574,274 +804,154 @@ window.addEventListener('hashchange', () => {
 const initial = (location.hash.match(/^#p(\d+)$/) || [])[1];
 if (initial) showPage(parseInt(initial, 10));
 
-/* ============================= PIXEL ART ============================= */
-/* Palette index:
-   . = transparent
-   K = black (--black)
-   W = white
-   P = purple (hood)
-   p = darker purple (hood shadow)
-   S = skin (pink)
-   s = shadow skin
-   R = red (eye/blade)
-   Y = yellow (accent)
-   B = blue
-   G = green
-*/
-const PAL = {
-  K: '#0E0E1C', W: '#F8F8F8',
-  P: '#5840B8', p: '#3A2890',
-  S: '#E87878', s: '#A04848',
-  R: '#D02828', Y: '#F8D870',
-  B: '#2848C8', G: '#58B028'
-};
+/* Pixel-art portraits are rendered as PNG <img> tags under /assets/. */
 
-function renderPixel(grid, scale) {
-  const rows = grid.length;
-  const cols = grid[0].length;
-  const w = cols * scale;
-  const h = rows * scale;
-  let rects = '';
-  for (let y = 0; y < rows; y++) {
-    for (let x = 0; x < cols; x++) {
-      const ch = grid[y][x];
-      if (ch === '.' || !PAL[ch]) continue;
-      rects += '<rect x="' + (x*scale) + '" y="' + (y*scale) + '" width="' + scale + '" height="' + scale + '" fill="' + PAL[ch] + '"/>';
-    }
-  }
-  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + ' ' + h + '" shape-rendering="crispEdges">' + rects + '</svg>';
-}
+/* ============================= AUDIO (NES chiptune) ============================= */
+/* 4-voice scheduler. Pulse 1 = lead. Pulse 2 = harmony. Triangle = bass. Noise = kick + hat.
+   Each pattern is 32 16th-notes (= 2 bars at 4/4). Three distinct compositions. */
 
-/* TITLE: hero ninja — purple hood, eye band, intense brows */
-const HERO = [
-  "........KKKKKKKKKKKKKK..........",
-  "......KKPPPPPPPPPPPPPPKK........",
-  ".....KPPPPPPPPPPPPPPPPPPK.......",
-  "....KPPPPPPPPPPPPPPPPPPPPK......",
-  "...KPPPPPPPPPPPPPPPPPPPPPPK.....",
-  "...KPPPPPPPPPPPPPPPPPPPPPPK.....",
-  "..KPPPPPPPPPPPPPPPPPPPPPPPPK....",
-  "..KPPPPPPPPPPPPPPPPPPPPPPPPK....",
-  "..KPPPpppPPPPPPPPPPPPpppPPPK....",
-  "..KPPpppppPPPPPPPPPPpppppPPK....",
-  "..KPPpKKKpPPPPPPPPPPpKKKppPK....",
-  "..KPPpKKKpPPPPPPPPPPpKKKppPK....",
-  "..KSSSSSSSSSSSSSSSSSSSSSSSSK....",
-  "..KSSSKWWWKSSSSSSSSKWWWKSSSK....",
-  "..KSSKWWWWWKSSSSSSKWWWWWKSSK....",
-  "..KSSKWWKKWKSSSSSSKWWKKWKSSK....",
-  "..KSSKWWWWWKSSSSSSKWWWWWKSSK....",
-  "..KSSSKWWWKSSSSSSSSKWWWKSSSK....",
-  "..KSSSSSSSSSSSKKSSSSSSSSSSSK....",
-  "..KSSSSSSSSSKKKKSSSSSSSSSSSK....",
-  "..KSSSSSSSSSKKKKSSSSSSSSSSSK....",
-  "..KPPPPPPPPPPPPPPPPPPPPPPPPK....",
-  "..KPPPPPPPPPPPPPPPPPPPPPPPPK....",
-  "..KPPPPPPpppppppppppPPPPPPPK....",
-  "..KPPPPPPpKKKKKKKKKpPPPPPPPK....",
-  "..KPPPPPPpKKKKKKKKKpPPPPPPPK....",
-  "..KPPPPPPpppppppppppPPPPPPPK....",
-  "...KPPPPPPPPPPPPPPPPPPPPPPK.....",
-  "....KPPPPPPPPPPPPPPPPPPPPK......",
-  ".....KKPPPPPPPPPPPPPPPPKK.......",
-  "......KKKKPPPPPPPPPPKKKK........",
-  "........KKKKKKKKKKKKKK.........."
-];
-
-/* CUTSCENE portraits — smaller (20x20) variants per lesson */
-const SENSEI = [
-  "....KKKKKKKKKKKK....",
-  "...KPPPPPPPPPPPPK...",
-  "..KPPPPPPPPPPPPPPK..",
-  "..KPPPPPPPPPPPPPPK..",
-  ".KPPPpppPPPPpppPPPK.",
-  ".KPPpKKKpPPpKKKppPK.",
-  ".KSSSSSSSSSSSSSSSSSK",
-  ".KSSKWWKSSSSKWWKSSSK",
-  ".KSSKRRKSSSSKRRKSSSK",
-  ".KSSKWWKSSSSKWWKSSSK",
-  ".KSSSSSSSKKSSSSSSSSK",
-  ".KSSSSSSKKKKSSSSSSK.",
-  ".KPPPPPPPPPPPPPPPPK.",
-  ".KPPPPPpppppppPPPPK.",
-  ".KPPPPPpKKKKKpPPPPK.",
-  ".KPPPPPpppppppPPPPK.",
-  "..KPPPPPPPPPPPPPPK..",
-  "...KPPPPPPPPPPPPK...",
-  "....KKKPPPPPPKKK....",
-  "......KKKKKKKK......"
-];
-
-const SCRIBE = [
-  "....KKKKKKKKKKKK....",
-  "...KBBBBBBBBBBBBK...",
-  "..KBBBBBBBBBBBBBBK..",
-  "..KBBBBBBBBBBBBBBK..",
-  ".KBBBpppBBBBpppBBBK.",
-  ".KBBpKKKpBBpKKKppBK.",
-  ".KSSSSSSSSSSSSSSSSSK",
-  ".KSSKWWKSSSSKWWKSSSK",
-  ".KSSKYYKSSSSKYYKSSSK",
-  ".KSSKWWKSSSSKWWKSSSK",
-  ".KSSSSSSSKKSSSSSSSSK",
-  ".KSSSSSSKKKKSSSSSSK.",
-  ".KBBBBBBBBBBBBBBBBK.",
-  ".KBBBBBpppppppBBBBK.",
-  ".KBBBBBpYKKKYpBBBBK.",
-  ".KBBBBBpppppppBBBBK.",
-  "..KBBBBBBBBBBBBBBK..",
-  "...KBBBBBBBBBBBBK...",
-  "....KKKBBBBBBKKK....",
-  "......KKKKKKKK......"
-];
-
-const LEAPER = [
-  "....KKKKKKKKKKKK....",
-  "...KRRRRRRRRRRRRK...",
-  "..KRRRRRRRRRRRRRRK..",
-  "..KRRRRRRRRRRRRRRK..",
-  ".KRRRsssRRRRsssRRRK.",
-  ".KRRsKKKsRRsKKKssRK.",
-  ".KSSSSSSSSSSSSSSSSSK",
-  ".KSSKWWKSSSSKWWKSSSK",
-  ".KSSKRRKSSSSKRRKSSSK",
-  ".KSSKWWKSSSSKWWKSSSK",
-  ".KSSSSSSSKKSSSSSSSSK",
-  ".KSSSSSSKKKKSSSSSSK.",
-  ".KRRRRRRRRRRRRRRRRK.",
-  ".KRRRRRpppppppRRRRK.",
-  ".KRRRRRpRKKKRpRRRRK.",
-  ".KRRRRRpppppppRRRRK.",
-  "..KRRRRRRRRRRRRRRK..",
-  "...KRRRRRRRRRRRRK...",
-  "....KKKRRRRRRKKK....",
-  "......KKKKKKKK......"
-];
-
-const KEEPER = [
-  "....KKKKKKKKKKKK....",
-  "...KGGGGGGGGGGGGK...",
-  "..KGGGGGGGGGGGGGGK..",
-  "..KGGGGGGGGGGGGGGK..",
-  ".KGGGpppGGGGpppGGGK.",
-  ".KGGpKKKpGGpKKKppGK.",
-  ".KSSSSSSSSSSSSSSSSSK",
-  ".KSSKWWKSSSSKWWKSSSK",
-  ".KSSKGGKSSSSKGGKSSSK",
-  ".KSSKWWKSSSSKWWKSSSK",
-  ".KSSSSSSSKKSSSSSSSSK",
-  ".KSSSSSSKKKKSSSSSSK.",
-  ".KGGGGGGGGGGGGGGGGK.",
-  ".KGGGGGpppppppGGGGK.",
-  ".KGGGGGpYKKKYpGGGGK.",
-  ".KGGGGGpppppppGGGGK.",
-  "..KGGGGGGGGGGGGGGK..",
-  "...KGGGGGGGGGGGGK...",
-  "....KKKGGGGGGKKK....",
-  "......KKKKKKKK......"
-];
-
-const APPRENTICE = [
-  "....KKKKKKKKKKKK....",
-  "...KYYYYYYYYYYYYK...",
-  "..KYYYYYYYYYYYYYYK..",
-  "..KYYYYYYYYYYYYYYK..",
-  ".KYYYpppYYYYpppYYYK.",
-  ".KYYpKKKpYYpKKKppYK.",
-  ".KSSSSSSSSSSSSSSSSSK",
-  ".KSSKWWKSSSSKWWKSSSK",
-  ".KSSKBBKSSSSKBBKSSSK",
-  ".KSSKWWKSSSSKWWKSSSK",
-  ".KSSSSSSSKKSSSSSSSSK",
-  ".KSSSSSSKKKKSSSSSSK.",
-  ".KYYYYYYYYYYYYYYYYK.",
-  ".KYYYYYpppppppYYYYK.",
-  ".KYYYYYpKKKKKpYYYYK.",
-  ".KYYYYYpppppppYYYYK.",
-  "..KYYYYYYYYYYYYYYK..",
-  "...KYYYYYYYYYYYYK...",
-  "....KKKYYYYYYKKK....",
-  "......KKKKKKKK......"
-];
-
-const PORTRAITS = { sensei: SENSEI, scribe: SCRIBE, leaper: LEAPER, keeper: KEEPER, apprentice: APPRENTICE };
-
-document.getElementById('titlePortrait').innerHTML = renderPixel(HERO, 8);
-document.querySelectorAll('[data-portrait]').forEach(el => {
-  const key = el.dataset.portrait;
-  const grid = PORTRAITS[key];
-  if (grid) el.innerHTML = renderPixel(grid, 8);
-});
-
-/* ============================= AUDIO ============================= */
 let audioCtx = null;
 let audioOn = false;
-let audioNodes = [];
 let trackIdx = 0;
+let scheduleTimer = null;
+let nextStepTime = 0;
+let currentStep = 0;
+let noiseBuffer = null;
+
+const R = null; // rest in pattern arrays
 
 const TRACKS = [
-  { name: 'TRACK 01', tempo: 380, lead: [62, 65, 67, 69, 67, 65, 62, 60, 62, 65, 67, 70, 69, 67, 65, 62], bass: [38, 38, 45, 45, 38, 38, 43, 43] },
-  { name: 'TRACK 02', tempo: 320, lead: [60, 64, 67, 71, 67, 64, 60, 64, 62, 65, 69, 72, 69, 65, 62, 65], bass: [36, 36, 41, 41, 36, 36, 38, 38] },
-  { name: 'TRACK 03', tempo: 420, lead: [69, 72, 67, 65, 64, 67, 72, 74, 72, 67, 65, 64, 62, 65, 67, 69], bass: [41, 41, 48, 48, 41, 41, 46, 46] }
+  {
+    name: 'BLADE DANCE',
+    bpm: 138,
+    lead: [76,R,R,R, 79,R,81,R, 83,R,81,79, 76,R,R,R,  74,R,R,R, 71,R,74,R, 79,R,76,74, 71,R,R,R],
+    harm: [71,R,R,R, 71,R,R,R, 78,R,R,R, 78,R,R,R,    67,R,R,R, 67,R,R,R, 74,R,R,R, 74,R,R,R],
+    bass: [40,52,40,52, 40,52,40,52, 47,59,47,59, 47,59,47,59,  48,60,48,60, 48,60,48,60, 43,55,43,55, 43,55,43,55],
+    kick: [1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,1, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,1,1,0],
+    hat:  [0,0,1,0, 0,0,1,0, 0,0,1,0, 0,0,1,0, 0,0,1,0, 0,0,1,0, 0,0,1,0, 1,1,1,1]
+  },
+  {
+    name: 'PATH OF QUIET',
+    bpm: 96,
+    lead: [69,R,72,R, 76,R,81,R, 76,R,72,R, 69,R,R,R,  74,R,77,R, 81,R,R,R, 71,R,76,R, 79,R,R,R],
+    harm: [76,R,R,R, R,R,R,R, R,R,R,R, R,R,R,R,        77,R,R,R, R,R,R,R, R,R,R,R, R,R,R,R],
+    bass: [45,R,R,R, R,R,R,R, 45,R,R,R, R,R,R,R,       50,R,R,R, R,R,R,R, 52,R,R,R, R,R,R,R],
+    kick: [1,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0],
+    hat:  [0,0,0,0, 0,0,1,0, 0,0,0,0, 0,0,1,0, 0,0,0,0, 0,0,1,0, 0,0,0,0, 0,0,1,0]
+  },
+  {
+    name: 'SHURIKEN STORM',
+    bpm: 162,
+    lead: [74,R,77,81, 74,R,77,81, 84,R,81,77, 74,R,R,R,  72,R,76,79, 72,R,76,79, 82,R,79,76, 72,R,R,R],
+    harm: [69,R,R,R, R,R,R,R, 69,R,R,R, R,R,R,R,         67,R,R,R, R,R,R,R, 67,R,R,R, R,R,R,R],
+    bass: [38,R,45,R, 38,R,45,R, 38,R,45,R, 38,R,41,R,   36,R,43,R, 36,R,43,R, 34,R,41,R, 36,R,36,R],
+    kick: [1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,1,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,1,1,1],
+    hat:  [1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1]
+  }
 ];
 
+const PATTERN_LEN = 32;
+
 function mtof(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+function stepDur() { return 60 / TRACKS[trackIdx].bpm / 4; } // 16th note in seconds
 
-function startAudio() {
-  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-  scheduleTrack();
+function getNoiseBuffer() {
+  if (noiseBuffer) return noiseBuffer;
+  const sr = audioCtx.sampleRate;
+  noiseBuffer = audioCtx.createBuffer(1, Math.floor(sr * 0.2), sr);
+  const out = noiseBuffer.getChannelData(0);
+  for (let i = 0; i < out.length; i++) out[i] = Math.random() * 2 - 1;
+  return noiseBuffer;
 }
 
-function scheduleTrack() {
-  if (!audioCtx) return;
-  stopAudioNodes();
-  const t = TRACKS[trackIdx];
-  const step = 60 / t.tempo;
-  const lead = t.lead, bass = t.bass;
-  const startT = audioCtx.currentTime + 0.05;
-  const totalSteps = lead.length * 4;
-  for (let i = 0; i < totalSteps; i++) {
-    const when = startT + i * step;
-    playBlip(lead[i % lead.length], step * 0.9, when, 'square', 0.05);
-    if (i % 2 === 0) playBlip(bass[(i/2) % bass.length], step * 1.8, when, 'triangle', 0.10);
-  }
-  audioNodes.push(setTimeout(scheduleTrack, totalSteps * step * 1000 - 80));
-}
-
-function playBlip(midi, dur, when, type, gain) {
-  if (!audioCtx || !audioOn) return;
+function playTone(midi, dur, when, type, gain) {
+  if (midi == null) return;
   const osc = audioCtx.createOscillator();
   const g = audioCtx.createGain();
   osc.type = type;
   osc.frequency.value = mtof(midi);
-  g.gain.setValueAtTime(0, when);
-  g.gain.linearRampToValueAtTime(gain, when + 0.005);
-  g.gain.linearRampToValueAtTime(0, when + dur);
+  g.gain.setValueAtTime(0.0001, when);
+  g.gain.exponentialRampToValueAtTime(gain, when + 0.006);
+  g.gain.exponentialRampToValueAtTime(gain * 0.45, when + Math.min(dur * 0.35, 0.12));
+  g.gain.exponentialRampToValueAtTime(0.0001, when + dur);
   osc.connect(g); g.connect(audioCtx.destination);
   osc.start(when);
   osc.stop(when + dur + 0.02);
 }
 
-function stopAudioNodes() {
-  audioNodes.forEach(id => clearTimeout(id));
-  audioNodes = [];
+function playKick(when) {
+  const osc = audioCtx.createOscillator();
+  const g = audioCtx.createGain();
+  osc.frequency.setValueAtTime(160, when);
+  osc.frequency.exponentialRampToValueAtTime(40, when + 0.10);
+  g.gain.setValueAtTime(0.35, when);
+  g.gain.exponentialRampToValueAtTime(0.001, when + 0.14);
+  osc.connect(g); g.connect(audioCtx.destination);
+  osc.start(when);
+  osc.stop(when + 0.16);
+}
+
+function playHat(when) {
+  const noise = audioCtx.createBufferSource();
+  noise.buffer = getNoiseBuffer();
+  const filter = audioCtx.createBiquadFilter();
+  filter.type = 'highpass';
+  filter.frequency.value = 6500;
+  const g = audioCtx.createGain();
+  g.gain.setValueAtTime(0.08, when);
+  g.gain.exponentialRampToValueAtTime(0.001, when + 0.04);
+  noise.connect(filter); filter.connect(g); g.connect(audioCtx.destination);
+  noise.start(when);
+  noise.stop(when + 0.06);
+}
+
+function scheduleStep(step, when) {
+  const t = TRACKS[trackIdx];
+  const sd = stepDur();
+  playTone(t.lead[step], sd * 3,   when, 'square',   0.060);
+  playTone(t.harm[step], sd * 7.5, when, 'square',   0.022);
+  playTone(t.bass[step], sd * 1.8, when, 'triangle', 0.130);
+  if (t.kick[step]) playKick(when);
+  if (t.hat[step])  playHat(when);
+}
+
+function audioScheduler() {
+  if (!audioCtx || !audioOn) return;
+  const sd = stepDur();
+  while (nextStepTime < audioCtx.currentTime + 0.12) {
+    scheduleStep(currentStep, nextStepTime);
+    nextStepTime += sd;
+    currentStep = (currentStep + 1) % PATTERN_LEN;
+  }
+}
+
+function startAudio() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  audioOn = true;
+  currentStep = 0;
+  nextStepTime = audioCtx.currentTime + 0.06;
+  if (scheduleTimer) clearInterval(scheduleTimer);
+  scheduleTimer = setInterval(audioScheduler, 25);
+}
+
+function stopAudio() {
+  audioOn = false;
+  if (scheduleTimer) { clearInterval(scheduleTimer); scheduleTimer = null; }
 }
 
 function toggleAudio() {
   const btn = document.getElementById('audioBtn');
-  audioOn = !audioOn;
   if (audioOn) {
-    if (!audioCtx) startAudio();
-    else scheduleTrack();
-    btn.textContent = 'SOUND: ON';
-    btn.classList.remove('muted');
-    btn.setAttribute('aria-pressed', 'true');
-  } else {
-    stopAudioNodes();
-    if (audioCtx) audioCtx.close().then(() => { audioCtx = null; });
+    stopAudio();
     btn.textContent = 'SOUND: OFF';
     btn.classList.add('muted');
     btn.setAttribute('aria-pressed', 'false');
+  } else {
+    startAudio();
+    btn.textContent = 'SOUND: ON';
+    btn.classList.remove('muted');
+    btn.setAttribute('aria-pressed', 'true');
   }
 }
 
@@ -849,7 +959,10 @@ document.getElementById('audioBtn').addEventListener('click', toggleAudio);
 document.getElementById('trackLabel').addEventListener('click', () => {
   trackIdx = (trackIdx + 1) % TRACKS.length;
   document.getElementById('trackLabel').textContent = TRACKS[trackIdx].name;
-  if (audioOn) { stopAudioNodes(); scheduleTrack(); }
+  if (audioOn && audioCtx) {
+    currentStep = 0;
+    nextStepTime = audioCtx.currentTime + 0.05;
+  }
 });
 
 showPage(currentPage);
