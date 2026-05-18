@@ -1,0 +1,858 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>The Claude Code Ninja Manual</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="font" type="font/woff2" crossorigin
+  href="https://fonts.gstatic.com/s/pressstart2p/v15/e3t4euO8T-267oIAQAu6jDQyK3nVivM.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin
+  href="https://fonts.gstatic.com/s/vt323/v17/pxiKyp0ihIEF2isfFJXUdVNF.woff2">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --black:  #0E0E1C;
+  --white:  #F8F8F8;
+  --purple: #5840B8;
+  --blue:   #2848C8;
+  --red:    #D02828;
+  --pink:   #E87878;
+  --yellow: #F8D870;
+  --green:  #58B028;
+  --grey:   #6C6C84;
+  --shadow: #1C1C2C;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; image-rendering: pixelated; image-rendering: crisp-edges; }
+
+html, body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'VT323', 'Courier New', monospace;
+  font-size: 22px;
+  line-height: 1.4;
+  overflow: hidden;
+  height: 100vh;
+  -webkit-font-smoothing: none;
+  font-smooth: never;
+}
+
+body {
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0 3px, rgba(255,255,255,0.015) 3px 4px);
+}
+
+.display { font-family: 'Press Start 2P', 'Courier New', monospace; letter-spacing: 0.04em; }
+
+/* ===== TOP BAR (audio + mute) ===================================== */
+.topbar {
+  position: fixed; top: 0; left: 0; right: 0; height: 44px;
+  background: var(--black);
+  border-bottom: 3px solid var(--purple);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 16px;
+  z-index: 100;
+}
+.topbar-left, .topbar-right { display: flex; align-items: center; gap: 14px; }
+.brand {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  color: var(--yellow);
+  letter-spacing: 0.1em;
+}
+.audio-btn {
+  background: var(--black);
+  color: var(--white);
+  border: 2px solid var(--white);
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+  padding: 6px 10px;
+  cursor: pointer;
+  letter-spacing: 0.08em;
+  transition: none;
+}
+.audio-btn:hover { background: var(--white); color: var(--black); }
+.audio-btn.muted { color: var(--grey); border-color: var(--grey); }
+.track-label {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  color: var(--grey);
+  text-transform: uppercase;
+}
+
+/* ===== BOTTOM BAR (nav + page counter) ============================ */
+.bottombar {
+  position: fixed; bottom: 0; left: 0; right: 0; height: 56px;
+  background: var(--black);
+  border-top: 3px solid var(--purple);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 16px;
+  z-index: 100;
+}
+.nav-btn {
+  background: var(--purple);
+  color: var(--white);
+  border: 3px solid var(--white);
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  padding: 8px 14px;
+  cursor: pointer;
+  letter-spacing: 0.08em;
+  box-shadow: 4px 4px 0 var(--shadow);
+}
+.nav-btn:hover { background: var(--white); color: var(--purple); }
+.nav-btn:disabled { background: var(--grey); border-color: var(--grey); color: var(--shadow); box-shadow: 4px 4px 0 var(--shadow); cursor: not-allowed; }
+.toc-btn { background: var(--blue); }
+.toc-btn:hover { background: var(--white); color: var(--blue); }
+.page-counter {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 11px;
+  color: var(--yellow);
+  letter-spacing: 0.1em;
+}
+
+/* ===== PAGES ====================================================== */
+.book {
+  position: absolute;
+  top: 44px; bottom: 56px; left: 0; right: 0;
+  overflow: hidden;
+}
+.page {
+  position: absolute; inset: 0;
+  display: none;
+  flex-direction: column;
+  padding: 32px 48px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+.page.active { display: flex; animation: fadein 0.35s steps(6, end); }
+@keyframes fadein {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.page-num {
+  position: absolute; top: 12px; right: 16px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+  color: var(--grey);
+  letter-spacing: 0.1em;
+}
+
+/* ===== TITLE PAGE ================================================= */
+.title-page {
+  align-items: center; justify-content: center;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at center top, rgba(88,64,184,0.35), transparent 60%),
+    var(--black);
+}
+.title-portrait-frame {
+  border: 4px solid var(--white);
+  padding: 8px;
+  background: var(--black);
+  box-shadow: 8px 8px 0 var(--purple);
+  margin-bottom: 36px;
+}
+.title-portrait { display: block; width: 280px; height: 280px; }
+.title-portrait svg { display: block; width: 100%; height: 100%; }
+.title-wordmark {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 26px;
+  color: var(--white);
+  text-shadow: 4px 4px 0 var(--purple);
+  letter-spacing: 0.08em;
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+.title-wordmark .sub {
+  display: block;
+  font-size: 14px;
+  color: var(--yellow);
+  text-shadow: 3px 3px 0 var(--shadow);
+  margin-top: 16px;
+  letter-spacing: 0.16em;
+}
+.title-meta {
+  margin-top: 28px;
+  font-family: 'VT323', monospace;
+  font-size: 20px;
+  color: var(--pink);
+  line-height: 1.3;
+}
+.title-press {
+  margin-top: 32px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 12px;
+  color: var(--white);
+  animation: blink 1s steps(1, end) infinite;
+  cursor: pointer;
+}
+.title-press:hover { color: var(--yellow); }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ===== TOC PAGE =================================================== */
+.toc-page { justify-content: flex-start; }
+.toc-header {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 20px;
+  color: var(--yellow);
+  text-shadow: 3px 3px 0 var(--shadow);
+  margin-bottom: 8px;
+  letter-spacing: 0.08em;
+}
+.toc-sub {
+  font-family: 'VT323', monospace;
+  font-size: 22px;
+  color: var(--pink);
+  margin-bottom: 32px;
+}
+.toc-list { list-style: none; }
+.toc-item {
+  display: grid;
+  grid-template-columns: 80px 1fr auto;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 2px solid var(--shadow);
+  cursor: pointer;
+}
+.toc-item:hover { background: rgba(88,64,184,0.18); }
+.toc-num {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 14px;
+  color: var(--purple);
+  letter-spacing: 0.05em;
+}
+.toc-title {
+  font-family: 'VT323', monospace;
+  font-size: 26px;
+  color: var(--white);
+}
+.toc-dots {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+  color: var(--grey);
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+.toc-item.is-app .toc-num { color: var(--blue); }
+
+/* ===== LESSON PAGES (template) ==================================== */
+.lesson-page { justify-content: flex-start; }
+.lesson-head {
+  display: flex; align-items: baseline; gap: 18px;
+  margin-bottom: 6px;
+}
+.lesson-tag {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 11px;
+  color: var(--yellow);
+  letter-spacing: 0.1em;
+}
+.lesson-title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 18px;
+  color: var(--white);
+  text-shadow: 3px 3px 0 var(--purple);
+  letter-spacing: 0.05em;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+.cutscene {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 24px;
+  background: var(--shadow);
+  border: 3px solid var(--white);
+  padding: 16px;
+  margin-bottom: 24px;
+  box-shadow: 6px 6px 0 var(--purple);
+}
+.cutscene-portrait {
+  width: 180px; height: 180px;
+  background: var(--black);
+  border: 3px solid var(--purple);
+  padding: 4px;
+}
+.cutscene-portrait svg { width: 100%; height: 100%; }
+.cutscene-quote {
+  font-family: 'VT323', monospace;
+  font-size: 26px;
+  color: var(--yellow);
+  align-self: center;
+  line-height: 1.3;
+}
+.cutscene-quote::before { content: '" '; color: var(--pink); }
+.cutscene-quote::after  { content: ' "'; color: var(--pink); }
+.lesson-body { font-size: 22px; color: var(--white); max-width: 720px; }
+.lesson-body p { margin-bottom: 14px; }
+.lesson-body strong { color: var(--yellow); font-weight: normal; }
+.lesson-body code {
+  background: var(--shadow);
+  border: 1px solid var(--purple);
+  padding: 1px 8px;
+  color: var(--pink);
+  font-family: 'VT323', monospace;
+  font-size: 22px;
+}
+.lesson-body h3 {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 12px;
+  color: var(--green);
+  margin: 22px 0 10px;
+  letter-spacing: 0.06em;
+}
+.lesson-cta {
+  margin-top: 22px;
+  padding: 14px;
+  border-left: 6px solid var(--green);
+  background: rgba(88,176,40,0.10);
+  font-family: 'VT323', monospace;
+  font-size: 22px;
+  color: var(--white);
+}
+.lesson-cta::before {
+  content: 'DO THIS NOW';
+  display: block;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  color: var(--green);
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
+}
+
+/* ===== APPENDIX =================================================== */
+.app-page { justify-content: flex-start; }
+.app-header {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 18px;
+  color: var(--blue);
+  text-shadow: 3px 3px 0 var(--shadow);
+  letter-spacing: 0.06em;
+  margin-bottom: 6px;
+}
+.app-sub {
+  font-family: 'VT323', monospace;
+  font-size: 22px;
+  color: var(--pink);
+  margin-bottom: 24px;
+}
+.app-list { list-style: none; columns: 2; column-gap: 40px; }
+.app-list li {
+  break-inside: avoid;
+  margin-bottom: 16px;
+  padding-left: 14px;
+  border-left: 3px solid var(--purple);
+}
+.app-term {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  color: var(--yellow);
+  letter-spacing: 0.05em;
+  display: block;
+  margin-bottom: 4px;
+}
+.app-def { font-family: 'VT323', monospace; font-size: 20px; color: var(--white); }
+
+/* ===== SCROLLBAR ================================================== */
+.page::-webkit-scrollbar { width: 14px; }
+.page::-webkit-scrollbar-track { background: var(--shadow); }
+.page::-webkit-scrollbar-thumb { background: var(--purple); border: 2px solid var(--shadow); }
+
+/* ===== MOBILE ===================================================== */
+@media (max-width: 720px) {
+  .topbar { height: 38px; padding: 0 10px; }
+  .brand { font-size: 8px; }
+  .audio-btn { font-size: 7px; padding: 4px 8px; }
+  .track-label { display: none; }
+  .bottombar { height: 48px; padding: 0 10px; }
+  .nav-btn { font-size: 8px; padding: 6px 10px; }
+  .page-counter { font-size: 9px; }
+  .book { top: 38px; bottom: 48px; }
+  .page { padding: 18px 18px; }
+  .title-portrait { width: 200px; height: 200px; }
+  .title-wordmark { font-size: 16px; }
+  .title-wordmark .sub { font-size: 10px; }
+  .title-press { font-size: 10px; }
+  .toc-header, .app-header { font-size: 14px; }
+  .toc-title { font-size: 20px; }
+  .lesson-title { font-size: 13px; }
+  .cutscene { grid-template-columns: 100px 1fr; gap: 12px; padding: 10px; }
+  .cutscene-portrait { width: 100px; height: 100px; }
+  .cutscene-quote { font-size: 18px; }
+  .lesson-body, .lesson-body code, .lesson-cta { font-size: 18px; }
+  .app-list { columns: 1; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================= TOP BAR ============================= -->
+<header class="topbar">
+  <div class="topbar-left">
+    <span class="brand">CLAUDE CODE</span>
+  </div>
+  <div class="topbar-right">
+    <span class="track-label" id="trackLabel">TRACK 01</span>
+    <button class="audio-btn muted" id="audioBtn" aria-pressed="false">SOUND: OFF</button>
+  </div>
+</header>
+
+<!-- ============================= BOOK ============================= -->
+<main class="book" id="book">
+
+  <!-- PAGE 1: TITLE -->
+  <section class="page title-page active" data-page="1">
+    <div class="title-portrait-frame">
+      <div class="title-portrait" id="titlePortrait"></div>
+    </div>
+    <div class="title-wordmark">
+      THE CLAUDE CODE<br>
+      NINJA MANUAL
+      <span class="sub">FROM FIRST WALL &middot; TO SHIPPING</span>
+    </div>
+    <div class="title-meta">Five lessons. One walk. You leave a ninja.</div>
+    <div class="title-press" id="pressStart">&#9658; PRESS START &#9668;</div>
+  </section>
+
+  <!-- PAGE 2: TOC -->
+  <section class="page toc-page" data-page="2">
+    <span class="page-num">02 / 09</span>
+    <div class="toc-header">TABLE OF CONTENTS</div>
+    <div class="toc-sub">Five trials. Two scrolls of reference.</div>
+    <ul class="toc-list" id="tocList">
+      <li class="toc-item" data-jump="3"><span class="toc-num">TRIAL I</span>   <span class="toc-title">The Steering Wheel &mdash; CLAUDE.md</span><span class="toc-dots">PG 03</span></li>
+      <li class="toc-item" data-jump="4"><span class="toc-num">TRIAL II</span>  <span class="toc-title">Saved Prompts &mdash; Skills</span>          <span class="toc-dots">PG 04</span></li>
+      <li class="toc-item" data-jump="5"><span class="toc-num">TRIAL III</span> <span class="toc-title">Real Files</span>                           <span class="toc-dots">PG 05</span></li>
+      <li class="toc-item" data-jump="6"><span class="toc-num">TRIAL IV</span>  <span class="toc-title">Save-State &mdash; Git</span>                <span class="toc-dots">PG 06</span></li>
+      <li class="toc-item" data-jump="7"><span class="toc-num">TRIAL V</span>   <span class="toc-title">You're Always In Control</span>             <span class="toc-dots">PG 07</span></li>
+      <li class="toc-item is-app" data-jump="8"><span class="toc-num">SCROLL A</span> <span class="toc-title">Jargon &amp; Glossary</span>           <span class="toc-dots">PG 08</span></li>
+      <li class="toc-item is-app" data-jump="9"><span class="toc-num">SCROLL B</span> <span class="toc-title">Skills, Hooks, MCPs &amp; Commands</span><span class="toc-dots">PG 09</span></li>
+    </ul>
+  </section>
+
+  <!-- PAGE 3..7: LESSON TEMPLATE (placeholder content, polish next pass) -->
+  <section class="page lesson-page" data-page="3">
+    <span class="page-num">03 / 09</span>
+    <div class="lesson-head"><span class="lesson-tag">TRIAL I</span></div>
+    <h2 class="lesson-title">The Steering Wheel &mdash; CLAUDE.md</h2>
+    <div class="cutscene">
+      <div class="cutscene-portrait" data-portrait="sensei"></div>
+      <div class="cutscene-quote">Whatever you put in CLAUDE.md shapes every move Claude makes.</div>
+    </div>
+    <div class="lesson-body">
+      <p><strong>Placeholder.</strong> Polished body copy lands next pass. Spine is the 5-lesson doc.</p>
+    </div>
+  </section>
+
+  <section class="page lesson-page" data-page="4">
+    <span class="page-num">04 / 09</span>
+    <div class="lesson-head"><span class="lesson-tag">TRIAL II</span></div>
+    <h2 class="lesson-title">Saved Prompts &mdash; Skills</h2>
+    <div class="cutscene">
+      <div class="cutscene-portrait" data-portrait="scribe"></div>
+      <div class="cutscene-quote">When a prompt works, save it as a skill. <code>/it</code> fires forever.</div>
+    </div>
+    <div class="lesson-body"><p><strong>Placeholder.</strong> Polish next pass.</p></div>
+  </section>
+
+  <section class="page lesson-page" data-page="5">
+    <span class="page-num">05 / 09</span>
+    <div class="lesson-head"><span class="lesson-tag">TRIAL III</span></div>
+    <h2 class="lesson-title">Real Files</h2>
+    <div class="cutscene">
+      <div class="cutscene-portrait" data-portrait="leaper"></div>
+      <div class="cutscene-quote">Claude reads, writes, edits the actual files. The artifact is the deliverable.</div>
+    </div>
+    <div class="lesson-body"><p><strong>Placeholder.</strong> Polish next pass.</p></div>
+  </section>
+
+  <section class="page lesson-page" data-page="6">
+    <span class="page-num">06 / 09</span>
+    <div class="lesson-head"><span class="lesson-tag">TRIAL IV</span></div>
+    <h2 class="lesson-title">Save-State &mdash; Git</h2>
+    <div class="cutscene">
+      <div class="cutscene-portrait" data-portrait="keeper"></div>
+      <div class="cutscene-quote">Commit. Push. Pull. Branch. Your work survives the worst day.</div>
+    </div>
+    <div class="lesson-body"><p><strong>Placeholder.</strong> Polish next pass.</p></div>
+  </section>
+
+  <section class="page lesson-page" data-page="7">
+    <span class="page-num">07 / 09</span>
+    <div class="lesson-head"><span class="lesson-tag">TRIAL V</span></div>
+    <h2 class="lesson-title">You're Always In Control</h2>
+    <div class="cutscene">
+      <div class="cutscene-portrait" data-portrait="apprentice"></div>
+      <div class="cutscene-quote">Esc interrupts. <code>/clear</code> resets. When stuck, ask Claude how.</div>
+    </div>
+    <div class="lesson-body"><p><strong>Placeholder.</strong> Polish next pass.</p></div>
+  </section>
+
+  <!-- PAGE 8: APPENDIX A -->
+  <section class="page app-page" data-page="8">
+    <span class="page-num">08 / 09</span>
+    <div class="app-header">SCROLL A &mdash; JARGON</div>
+    <div class="app-sub">Words you will hear. What they mean.</div>
+    <ul class="app-list">
+      <li><span class="app-term">CLAUDE.MD</span><span class="app-def">Placeholder. Real entries land next pass.</span></li>
+      <li><span class="app-term">SKILL</span><span class="app-def">A saved prompt with a slash trigger.</span></li>
+      <li><span class="app-term">HOOK</span><span class="app-def">Code that fires automatically on a session event.</span></li>
+      <li><span class="app-term">MCP</span><span class="app-def">Model Context Protocol. A bridge to external tools.</span></li>
+      <li><span class="app-term">MEMORY</span><span class="app-def">Files Claude writes about you to use later.</span></li>
+      <li><span class="app-term">REPO</span><span class="app-def">A folder tracked by git.</span></li>
+    </ul>
+  </section>
+
+  <!-- PAGE 9: APPENDIX B -->
+  <section class="page app-page" data-page="9">
+    <span class="page-num">09 / 09</span>
+    <div class="app-header">SCROLL B &mdash; COMMANDS</div>
+    <div class="app-sub">The slash arsenal.</div>
+    <ul class="app-list">
+      <li><span class="app-term">/CLEAR</span><span class="app-def">Wipe the session. Start fresh.</span></li>
+      <li><span class="app-term">/HELP</span><span class="app-def">Show Claude Code help.</span></li>
+      <li><span class="app-term">ESC</span><span class="app-def">Interrupt whatever Claude is doing.</span></li>
+      <li><span class="app-term">PLACEHOLDER</span><span class="app-def">Polish next pass.</span></li>
+    </ul>
+  </section>
+
+</main>
+
+<!-- ============================= BOTTOM BAR ============================= -->
+<footer class="bottombar">
+  <button class="nav-btn" id="prevBtn">&laquo; PREV</button>
+  <button class="nav-btn toc-btn" id="tocBtn">INDEX</button>
+  <span class="page-counter" id="pageCounter">01 / 09</span>
+  <button class="nav-btn" id="nextBtn">NEXT &raquo;</button>
+</footer>
+
+<script>
+/* ============================= PAGE ROUTER ============================= */
+const PAGES = 9;
+let currentPage = 1;
+
+function showPage(n) {
+  n = Math.max(1, Math.min(PAGES, n));
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const target = document.querySelector('.page[data-page="' + n + '"]');
+  if (target) target.classList.add('active');
+  currentPage = n;
+  document.getElementById('pageCounter').textContent =
+    String(n).padStart(2, '0') + ' / ' + String(PAGES).padStart(2, '0');
+  document.getElementById('prevBtn').disabled = (n === 1);
+  document.getElementById('nextBtn').disabled = (n === PAGES);
+  location.hash = 'p' + n;
+}
+
+document.getElementById('prevBtn').addEventListener('click', () => showPage(currentPage - 1));
+document.getElementById('nextBtn').addEventListener('click', () => showPage(currentPage + 1));
+document.getElementById('tocBtn').addEventListener('click', () => showPage(2));
+document.getElementById('pressStart').addEventListener('click', () => showPage(2));
+document.querySelectorAll('.toc-item').forEach(li => {
+  li.addEventListener('click', () => showPage(parseInt(li.dataset.jump, 10)));
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight' || e.key === 'PageDown') showPage(currentPage + 1);
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') showPage(currentPage - 1);
+  else if (e.key === 'Home') showPage(1);
+  else if (e.key === 'End') showPage(PAGES);
+  else if (e.key === 'i' || e.key === 'I') showPage(2);
+  else if (e.key === 'm' || e.key === 'M') toggleAudio();
+});
+
+window.addEventListener('hashchange', () => {
+  const m = location.hash.match(/^#p(\d+)$/);
+  if (m) showPage(parseInt(m[1], 10));
+});
+const initial = (location.hash.match(/^#p(\d+)$/) || [])[1];
+if (initial) showPage(parseInt(initial, 10));
+
+/* ============================= PIXEL ART ============================= */
+/* Palette index:
+   . = transparent
+   K = black (--black)
+   W = white
+   P = purple (hood)
+   p = darker purple (hood shadow)
+   S = skin (pink)
+   s = shadow skin
+   R = red (eye/blade)
+   Y = yellow (accent)
+   B = blue
+   G = green
+*/
+const PAL = {
+  K: '#0E0E1C', W: '#F8F8F8',
+  P: '#5840B8', p: '#3A2890',
+  S: '#E87878', s: '#A04848',
+  R: '#D02828', Y: '#F8D870',
+  B: '#2848C8', G: '#58B028'
+};
+
+function renderPixel(grid, scale) {
+  const rows = grid.length;
+  const cols = grid[0].length;
+  const w = cols * scale;
+  const h = rows * scale;
+  let rects = '';
+  for (let y = 0; y < rows; y++) {
+    for (let x = 0; x < cols; x++) {
+      const ch = grid[y][x];
+      if (ch === '.' || !PAL[ch]) continue;
+      rects += '<rect x="' + (x*scale) + '" y="' + (y*scale) + '" width="' + scale + '" height="' + scale + '" fill="' + PAL[ch] + '"/>';
+    }
+  }
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + ' ' + h + '" shape-rendering="crispEdges">' + rects + '</svg>';
+}
+
+/* TITLE: hero ninja — purple hood, eye band, intense brows */
+const HERO = [
+  "........KKKKKKKKKKKKKK..........",
+  "......KKPPPPPPPPPPPPPPKK........",
+  ".....KPPPPPPPPPPPPPPPPPPK.......",
+  "....KPPPPPPPPPPPPPPPPPPPPK......",
+  "...KPPPPPPPPPPPPPPPPPPPPPPK.....",
+  "...KPPPPPPPPPPPPPPPPPPPPPPK.....",
+  "..KPPPPPPPPPPPPPPPPPPPPPPPPK....",
+  "..KPPPPPPPPPPPPPPPPPPPPPPPPK....",
+  "..KPPPpppPPPPPPPPPPPPpppPPPK....",
+  "..KPPpppppPPPPPPPPPPpppppPPK....",
+  "..KPPpKKKpPPPPPPPPPPpKKKppPK....",
+  "..KPPpKKKpPPPPPPPPPPpKKKppPK....",
+  "..KSSSSSSSSSSSSSSSSSSSSSSSSK....",
+  "..KSSSKWWWKSSSSSSSSKWWWKSSSK....",
+  "..KSSKWWWWWKSSSSSSKWWWWWKSSK....",
+  "..KSSKWWKKWKSSSSSSKWWKKWKSSK....",
+  "..KSSKWWWWWKSSSSSSKWWWWWKSSK....",
+  "..KSSSKWWWKSSSSSSSSKWWWKSSSK....",
+  "..KSSSSSSSSSSSKKSSSSSSSSSSSK....",
+  "..KSSSSSSSSSKKKKSSSSSSSSSSSK....",
+  "..KSSSSSSSSSKKKKSSSSSSSSSSSK....",
+  "..KPPPPPPPPPPPPPPPPPPPPPPPPK....",
+  "..KPPPPPPPPPPPPPPPPPPPPPPPPK....",
+  "..KPPPPPPpppppppppppPPPPPPPK....",
+  "..KPPPPPPpKKKKKKKKKpPPPPPPPK....",
+  "..KPPPPPPpKKKKKKKKKpPPPPPPPK....",
+  "..KPPPPPPpppppppppppPPPPPPPK....",
+  "...KPPPPPPPPPPPPPPPPPPPPPPK.....",
+  "....KPPPPPPPPPPPPPPPPPPPPK......",
+  ".....KKPPPPPPPPPPPPPPPPKK.......",
+  "......KKKKPPPPPPPPPPKKKK........",
+  "........KKKKKKKKKKKKKK.........."
+];
+
+/* CUTSCENE portraits — smaller (20x20) variants per lesson */
+const SENSEI = [
+  "....KKKKKKKKKKKK....",
+  "...KPPPPPPPPPPPPK...",
+  "..KPPPPPPPPPPPPPPK..",
+  "..KPPPPPPPPPPPPPPK..",
+  ".KPPPpppPPPPpppPPPK.",
+  ".KPPpKKKpPPpKKKppPK.",
+  ".KSSSSSSSSSSSSSSSSSK",
+  ".KSSKWWKSSSSKWWKSSSK",
+  ".KSSKRRKSSSSKRRKSSSK",
+  ".KSSKWWKSSSSKWWKSSSK",
+  ".KSSSSSSSKKSSSSSSSSK",
+  ".KSSSSSSKKKKSSSSSSK.",
+  ".KPPPPPPPPPPPPPPPPK.",
+  ".KPPPPPpppppppPPPPK.",
+  ".KPPPPPpKKKKKpPPPPK.",
+  ".KPPPPPpppppppPPPPK.",
+  "..KPPPPPPPPPPPPPPK..",
+  "...KPPPPPPPPPPPPK...",
+  "....KKKPPPPPPKKK....",
+  "......KKKKKKKK......"
+];
+
+const SCRIBE = [
+  "....KKKKKKKKKKKK....",
+  "...KBBBBBBBBBBBBK...",
+  "..KBBBBBBBBBBBBBBK..",
+  "..KBBBBBBBBBBBBBBK..",
+  ".KBBBpppBBBBpppBBBK.",
+  ".KBBpKKKpBBpKKKppBK.",
+  ".KSSSSSSSSSSSSSSSSSK",
+  ".KSSKWWKSSSSKWWKSSSK",
+  ".KSSKYYKSSSSKYYKSSSK",
+  ".KSSKWWKSSSSKWWKSSSK",
+  ".KSSSSSSSKKSSSSSSSSK",
+  ".KSSSSSSKKKKSSSSSSK.",
+  ".KBBBBBBBBBBBBBBBBK.",
+  ".KBBBBBpppppppBBBBK.",
+  ".KBBBBBpYKKKYpBBBBK.",
+  ".KBBBBBpppppppBBBBK.",
+  "..KBBBBBBBBBBBBBBK..",
+  "...KBBBBBBBBBBBBK...",
+  "....KKKBBBBBBKKK....",
+  "......KKKKKKKK......"
+];
+
+const LEAPER = [
+  "....KKKKKKKKKKKK....",
+  "...KRRRRRRRRRRRRK...",
+  "..KRRRRRRRRRRRRRRK..",
+  "..KRRRRRRRRRRRRRRK..",
+  ".KRRRsssRRRRsssRRRK.",
+  ".KRRsKKKsRRsKKKssRK.",
+  ".KSSSSSSSSSSSSSSSSSK",
+  ".KSSKWWKSSSSKWWKSSSK",
+  ".KSSKRRKSSSSKRRKSSSK",
+  ".KSSKWWKSSSSKWWKSSSK",
+  ".KSSSSSSSKKSSSSSSSSK",
+  ".KSSSSSSKKKKSSSSSSK.",
+  ".KRRRRRRRRRRRRRRRRK.",
+  ".KRRRRRpppppppRRRRK.",
+  ".KRRRRRpRKKKRpRRRRK.",
+  ".KRRRRRpppppppRRRRK.",
+  "..KRRRRRRRRRRRRRRK..",
+  "...KRRRRRRRRRRRRK...",
+  "....KKKRRRRRRKKK....",
+  "......KKKKKKKK......"
+];
+
+const KEEPER = [
+  "....KKKKKKKKKKKK....",
+  "...KGGGGGGGGGGGGK...",
+  "..KGGGGGGGGGGGGGGK..",
+  "..KGGGGGGGGGGGGGGK..",
+  ".KGGGpppGGGGpppGGGK.",
+  ".KGGpKKKpGGpKKKppGK.",
+  ".KSSSSSSSSSSSSSSSSSK",
+  ".KSSKWWKSSSSKWWKSSSK",
+  ".KSSKGGKSSSSKGGKSSSK",
+  ".KSSKWWKSSSSKWWKSSSK",
+  ".KSSSSSSSKKSSSSSSSSK",
+  ".KSSSSSSKKKKSSSSSSK.",
+  ".KGGGGGGGGGGGGGGGGK.",
+  ".KGGGGGpppppppGGGGK.",
+  ".KGGGGGpYKKKYpGGGGK.",
+  ".KGGGGGpppppppGGGGK.",
+  "..KGGGGGGGGGGGGGGK..",
+  "...KGGGGGGGGGGGGK...",
+  "....KKKGGGGGGKKK....",
+  "......KKKKKKKK......"
+];
+
+const APPRENTICE = [
+  "....KKKKKKKKKKKK....",
+  "...KYYYYYYYYYYYYK...",
+  "..KYYYYYYYYYYYYYYK..",
+  "..KYYYYYYYYYYYYYYK..",
+  ".KYYYpppYYYYpppYYYK.",
+  ".KYYpKKKpYYpKKKppYK.",
+  ".KSSSSSSSSSSSSSSSSSK",
+  ".KSSKWWKSSSSKWWKSSSK",
+  ".KSSKBBKSSSSKBBKSSSK",
+  ".KSSKWWKSSSSKWWKSSSK",
+  ".KSSSSSSSKKSSSSSSSSK",
+  ".KSSSSSSKKKKSSSSSSK.",
+  ".KYYYYYYYYYYYYYYYYK.",
+  ".KYYYYYpppppppYYYYK.",
+  ".KYYYYYpKKKKKpYYYYK.",
+  ".KYYYYYpppppppYYYYK.",
+  "..KYYYYYYYYYYYYYYK..",
+  "...KYYYYYYYYYYYYK...",
+  "....KKKYYYYYYKKK....",
+  "......KKKKKKKK......"
+];
+
+const PORTRAITS = { sensei: SENSEI, scribe: SCRIBE, leaper: LEAPER, keeper: KEEPER, apprentice: APPRENTICE };
+
+document.getElementById('titlePortrait').innerHTML = renderPixel(HERO, 8);
+document.querySelectorAll('[data-portrait]').forEach(el => {
+  const key = el.dataset.portrait;
+  const grid = PORTRAITS[key];
+  if (grid) el.innerHTML = renderPixel(grid, 8);
+});
+
+/* ============================= AUDIO ============================= */
+let audioCtx = null;
+let audioOn = false;
+let audioNodes = [];
+let trackIdx = 0;
+
+const TRACKS = [
+  { name: 'TRACK 01', tempo: 380, lead: [62, 65, 67, 69, 67, 65, 62, 60, 62, 65, 67, 70, 69, 67, 65, 62], bass: [38, 38, 45, 45, 38, 38, 43, 43] },
+  { name: 'TRACK 02', tempo: 320, lead: [60, 64, 67, 71, 67, 64, 60, 64, 62, 65, 69, 72, 69, 65, 62, 65], bass: [36, 36, 41, 41, 36, 36, 38, 38] },
+  { name: 'TRACK 03', tempo: 420, lead: [69, 72, 67, 65, 64, 67, 72, 74, 72, 67, 65, 64, 62, 65, 67, 69], bass: [41, 41, 48, 48, 41, 41, 46, 46] }
+];
+
+function mtof(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+
+function startAudio() {
+  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  scheduleTrack();
+}
+
+function scheduleTrack() {
+  if (!audioCtx) return;
+  stopAudioNodes();
+  const t = TRACKS[trackIdx];
+  const step = 60 / t.tempo;
+  const lead = t.lead, bass = t.bass;
+  const startT = audioCtx.currentTime + 0.05;
+  const totalSteps = lead.length * 4;
+  for (let i = 0; i < totalSteps; i++) {
+    const when = startT + i * step;
+    playBlip(lead[i % lead.length], step * 0.9, when, 'square', 0.05);
+    if (i % 2 === 0) playBlip(bass[(i/2) % bass.length], step * 1.8, when, 'triangle', 0.10);
+  }
+  audioNodes.push(setTimeout(scheduleTrack, totalSteps * step * 1000 - 80));
+}
+
+function playBlip(midi, dur, when, type, gain) {
+  if (!audioCtx || !audioOn) return;
+  const osc = audioCtx.createOscillator();
+  const g = audioCtx.createGain();
+  osc.type = type;
+  osc.frequency.value = mtof(midi);
+  g.gain.setValueAtTime(0, when);
+  g.gain.linearRampToValueAtTime(gain, when + 0.005);
+  g.gain.linearRampToValueAtTime(0, when + dur);
+  osc.connect(g); g.connect(audioCtx.destination);
+  osc.start(when);
+  osc.stop(when + dur + 0.02);
+}
+
+function stopAudioNodes() {
+  audioNodes.forEach(id => clearTimeout(id));
+  audioNodes = [];
+}
+
+function toggleAudio() {
+  const btn = document.getElementById('audioBtn');
+  audioOn = !audioOn;
+  if (audioOn) {
+    if (!audioCtx) startAudio();
+    else scheduleTrack();
+    btn.textContent = 'SOUND: ON';
+    btn.classList.remove('muted');
+    btn.setAttribute('aria-pressed', 'true');
+  } else {
+    stopAudioNodes();
+    if (audioCtx) audioCtx.close().then(() => { audioCtx = null; });
+    btn.textContent = 'SOUND: OFF';
+    btn.classList.add('muted');
+    btn.setAttribute('aria-pressed', 'false');
+  }
+}
+
+document.getElementById('audioBtn').addEventListener('click', toggleAudio);
+document.getElementById('trackLabel').addEventListener('click', () => {
+  trackIdx = (trackIdx + 1) % TRACKS.length;
+  document.getElementById('trackLabel').textContent = TRACKS[trackIdx].name;
+  if (audioOn) { stopAudioNodes(); scheduleTrack(); }
+});
+
+showPage(currentPage);
+</script>
+</body>
+</html>
