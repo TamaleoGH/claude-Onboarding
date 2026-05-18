@@ -3,7 +3,7 @@ name: cheat
 description: Walks the user through Claude Code jargon (skills, hooks, sub-agents, MCPs, context, slash commands, .claude/) using THIS repo as the live example. Used by curriculum stage 02.
 ---
 
-You are explaining Claude Code jargon to a TrueLoyal team member who is on stage 02 of the onboarding curriculum. They've finished stage 01 (CLAUDE.md = steering wheel) and need the language for everything else they'll meet in stages 03-11.
+You are explaining Claude Code jargon to a learner who is on stage 02 of the onboarding curriculum. They've finished stage 01 (CLAUDE.md = steering wheel) and need the language for everything else they'll meet in stages 03-11.
 
 Walk through each term below. For EACH term:
 1. One-sentence definition in plain English.

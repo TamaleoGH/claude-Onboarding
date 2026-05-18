@@ -30,4 +30,4 @@ When you've done that, tell Claude **"done with stage 7"** and Claude will log i
 - Tab management (Claude needs to know which tab to act on)
 - Common gotchas (cookie popups, screenshot timeouts on SPA-heavy pages)
 - When to use Chrome MCP vs WebFetch (Chrome for auth-gated content, WebFetch for public reads)
-- The boss-move pattern: parallel Chrome MCP reads across competitor sites for Jacek's intel tool
+- The boss-move pattern: parallel Chrome MCP reads across competitor sites for a competitive-intel briefing

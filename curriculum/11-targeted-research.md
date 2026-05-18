@@ -8,11 +8,11 @@
 
 ## The short version
 
-This is the last stage. After this, you open your personal challenge file (`challenges/<your-name>.md`).
+This is the last stage. After this, you'll open your personal challenge file if you have one (from your private companion repo, per `me.json.challenge_path`). If you went solo through the kit, this is the finish line itself.
 
 The pattern: spawn N parallel research agents, each owning a specific question. They run in parallel. They report back. A synthesizer agent (or you + Claude) combines the outputs into one polished HTML artifact.
 
-This is the engine behind Jacek's competitor brief, Krishi's Lakers Solver, Amanda's article drafter, Josh's market position deck. Different topics, same pattern.
+This is the engine behind competitor briefs, market-position decks, vertical-research artifacts, peer-portfolio scans. Different topics, same pattern.
 
 You're going to:
 
@@ -29,9 +29,13 @@ When you've done that, tell Claude **"done with stage 11"** and Claude will log 
 
 ## What's coming next
 
-You're past the first wall. Claude will route you to `challenges/<your-name>.md`. the bespoke piece Ben wrote for you.
+You're past the first wall.
 
-Go ship the real thing.
+**If you have a private companion repo:** Claude reads `me.json` and routes you to your personal challenge at `<challenge_path>/<challenge_filename>`. Whoever sent you here wrote it for you. Go ship.
+
+**If you went solo:** there's no scripted next step. Pick a real piece of work that has been bugging you and go build it with Claude Code. You now have all the muscle for it.
+
+Either way: the kit's job is done. The real work starts now.
 
 ## What's coming in the full version
 

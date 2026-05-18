@@ -14,7 +14,7 @@ The fix: write things down. Not in scattered notes. In structured markdown files
 
 Then `CLAUDE.md` tells Claude to read the right ones at session start. Now your Claude wakes up every morning already remembering what mattered yesterday.
 
-This is the same pattern Ben runs in The Orchestrator. It's the spine of the whole thing.
+This is the same pattern Ben runs in his own day-to-day cross-project memory system. It's the spine of the whole thing.
 
 You're going to:
 
@@ -36,4 +36,4 @@ When you've done that, tell Claude **"done with stage 9"** and Claude will log i
 - Structural references vs body mentions (only frontmatter + wikilinks count as graph edges)
 - Append-only decisions (never edit a past decision, write a new dated one)
 - Compile scripts that auto-generate read surfaces from your memory files
-- This is Caleb's challenge in disguise: when his info-sharing system ships, it's this pattern at team scale
+- This pattern scales: when one person's notes become the team's notes, the typed-wiki structure is what holds up. Most team info-sharing systems are this pattern at scale.

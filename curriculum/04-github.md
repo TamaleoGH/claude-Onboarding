@@ -2,23 +2,21 @@
 
 **Lesson:** GitHub is git's social layer. The developer's frontdoor. Authentication, private repos, the gh CLI.
 
-**Time:** ~30-60 minutes (longer if you don't have a GitHub account yet and have to wait for Ben to send the collaborator invite).
+**Time:** ~30-60 minutes (longer if you don't have a GitHub account yet and your engagement partner needs to send a collaborator invite).
 
-**Why this stage exists:** Stage 03 was local-only git. This stage adds the network. You'll learn how developers actually move code between machines, prove who they are to a remote server, and access private resources. The concrete deliverable: your personal challenge for this curriculum is sitting in a private repo Ben created for you. By the end of this stage, you'll have it cloned to your machine.
+**Why this stage exists:** Stage 03 was local-only git. This stage adds the network. You'll learn how developers actually move code between machines, prove who they are to a remote server, and access private resources. By the end of this stage, you'll have an authenticated `gh` CLI ready to talk to GitHub.
 
-**Heads-up: this stage has a synchronous wait built in.** If you don't have a GitHub account, you'll create one, then send your username to Ben so he can invite you to the private repo. That invite arrives via email, usually within minutes if Ben is at his desk. While you wait, keep going with the gh CLI install + auth so you're ready to clone the moment the invite lands.
+**Branch in this stage:** if your `me.json` has a `private_repo_url`, you'll also clone that companion repo and store its absolute path. If `private_repo_url` is `null`, skip the clone steps and finish the stage at gh-CLI auth. Either path is valid.
 
 ---
 
 ## What you're about to do
 
-The 8 personal challenges Ben wrote for you and your teammates are in a separate **private** repo: `trueloyal-claude-challenges`. You'll learn to:
-
 1. Create a GitHub account if you don't have one.
-2. Accept Ben's invitation to be a collaborator on the private repo.
+2. (If you have a private companion) Send your username to your engagement partner so they can invite you.
 3. Install + authenticate the `gh` CLI (GitHub's command-line tool).
-4. Clone the private repo to your machine.
-5. Tell Claude where you cloned it (Claude updates `me.json`).
+4. (If you have a private companion) Accept the collaborator invite when it arrives.
+5. (If you have a private companion) Clone the private repo to your machine and tell Claude the path.
 
 This is the workflow real developers use every day. It's also one of the highest-friction first-time experiences in software. Walk through it once with Claude as your guide, and the wall is gone forever.
 
@@ -26,45 +24,36 @@ This is the workflow real developers use every day. It's also one of the highest
 
 ## Step 1: GitHub account
 
-Most of you don't have a GitHub account yet. That's normal. Engineers live there. The rest of us are about to learn why.
+If you don't have one, this is the moment.
 
 **If you already have a GitHub account:** sign in at [github.com](https://github.com). Note your username. Skip to step 2.
 
 **If you don't:** open [github.com](https://github.com) and click Sign Up. The flow:
 
-1. Enter an email address (your TrueLoyal email is fine, or personal).
+1. Enter an email address (work or personal, either is fine).
 2. Create a password.
-3. Pick a username. Use real-name-ish or something memorable. This will be public-ish. You can change it later if you hate it.
+3. Pick a username. Use real-name-ish or something memorable. It will be public-ish. You can change it later if you hate it.
 4. Verify your email (check inbox, click the link).
 5. **Skip everything else they try to upsell you on.** No Copilot subscription. No team setup. No SSH keys. No 2FA right now. Get into the dashboard and stop there. You can come back to harden the account later.
 
 That's the account. 90-120 seconds of work.
 
----
-
-## Step 2: Send Ben your GitHub username so he can invite you
-
-Before you can access the private repo with your personal challenge, Ben needs to add you as a collaborator. He doesn't know your username until you tell him.
-
-**Tell Claude:** "My GitHub username is `<your-username>`."
-
-Claude will message Ben (or queue a message for him) to send you a collaborator invite to `bnnichol-blip/trueloyal-claude-challenges`. If Ben is at his desk, expect the invite in your email within minutes. If it's evenings or weekends, might be hours.
-
-**While you wait:** keep going with step 3. You can install + auth the gh CLI without the invite. The invite just gates the clone step (step 5).
+**Tell Claude:** "My GitHub username is `<your-username>`." Claude updates `me.json` with `github_username`.
 
 ---
 
-## Step 3: Accept Ben's collaborator invite (when the email arrives)
+## Step 2: (Conditional) Send your username to your engagement partner
 
-When the GitHub invite email lands, click the link in it. It opens GitHub and shows an "Accept" button. Click. You now have read access to a private GitHub repo.
+**Skip this step if `me.json.private_repo_url` is `null`.** You're going solo. Jump to step 3.
 
-**If the email lands in spam:** check there first. GitHub invitation emails come from `noreply@github.com`. Mark them as not-spam so future ones land in inbox.
+If you DO have a private companion repo, your engagement partner needs your GitHub username to add you as a collaborator. The kit will do this automatically in stage 08 (when you set up Gmail MCP and Claude can send mail on your behalf). For now, you have two options:
 
-**If 30+ minutes pass and no email:** tell Claude. Claude will follow up with Ben to verify the invite was sent to the right username.
+- **Wait until stage 08** and let the automation handle it. The clone happens later in this stage or in stage 11, whenever the invite lands. You can finish stages 05-07 in the meantime.
+- **Or message them directly now** (Slack, iMessage, email, whatever) with your GitHub username. Faster turnaround. The kit doesn't care which path you pick.
 
 ---
 
-## Step 4: Install gh CLI
+## Step 3: Install gh CLI
 
 The `gh` command is GitHub's official command-line tool. It handles auth, repo cloning, PRs, all of it. Install instructions:
 
@@ -76,7 +65,7 @@ After install, run `gh --version` to confirm it's there.
 
 ---
 
-## Step 5: Authenticate gh CLI
+## Step 4: Authenticate gh CLI
 
 Run:
 
@@ -97,42 +86,63 @@ Run `gh auth status` to confirm you're logged in.
 
 ---
 
-## Step 6: Clone the private challenges repo
+## Step 5: (Conditional) Accept the collaborator invite
+
+**Skip this step if `me.json.private_repo_url` is `null`.**
+
+When the GitHub invite email lands (from `noreply@github.com`, may be in spam), click the link, click Accept. You now have read access to the private repo.
+
+**If 30+ minutes pass and no email after you've sent your username:** tell Claude. Claude will follow up with your engagement partner to verify the invite was sent to the right username.
+
+---
+
+## Step 6: (Conditional) Clone the private companion repo
+
+**Skip this step if `me.json.private_repo_url` is `null`.**
+
+Read `me.json` to get the value of `private_repo_url`. It'll look like `username/repo-name`.
 
 Decide where on your machine you want it. Anywhere is fine. A common choice is your `Desktop/` folder.
 
 ```
 cd ~/Desktop
-gh repo clone bnnichol-blip/trueloyal-claude-challenges
+gh repo clone <private_repo_url>
 ```
 
 (On Windows, swap `~/Desktop` for `C:\Users\<your-name>\Desktop` or just `Desktop` if you're already in your home directory.)
 
-After it finishes, a new folder `trueloyal-claude-challenges/` exists with 8 markdown files inside. Don't open them yet. House rules: no peeking.
+After it finishes, a new folder with the repo name exists. Don't open the challenge files yet. House rules: no peeking, even at your own. The curriculum will route you there after stage 11.
 
-Get the **absolute path** of that folder. On macOS/Linux: `cd trueloyal-claude-challenges && pwd`. On Windows PowerShell: `cd trueloyal-claude-challenges; (Get-Location).Path`. Copy the result.
+Get the **absolute path** of that folder. On macOS/Linux: `cd <repo-name> && pwd`. On Windows PowerShell: `cd <repo-name>; (Get-Location).Path`. Copy the result.
 
 ---
 
-## Step 7: Tell Claude where you cloned it
+## Step 7: (Conditional) Tell Claude where you cloned it
+
+**Skip this step if `me.json.private_repo_url` is `null`.**
 
 Switch back to the terminal where Claude is running. Tell it:
 
-> I cloned the challenges repo to `<paste-absolute-path>`.
+> I cloned the companion repo to `<paste-absolute-path>`.
 
-Claude updates `me.json` with that path. From stage 11 forward, when you ask Claude to open your challenge, it knows where to find it.
+Claude updates `me.json.challenge_path` with that absolute path. From stage 11 forward, when you finish the curriculum, Claude knows where to find your personal challenge.
 
 ---
 
 ## Exit criterion
 
+**Solo path** (`private_repo_url` is null):
 - You have a GitHub account.
-- You accepted the collaborator invite to `bnnichol-blip/trueloyal-claude-challenges`.
 - `gh auth status` shows you're logged in.
-- The repo is cloned somewhere on your machine.
-- Claude has updated `me.json` with the `challenge_path`.
+- `me.json.github_username` is set.
 
-When you've done all of that, tell Claude **"done with stage 4"** and Claude will log it.
+**Companion path** (`private_repo_url` is set):
+- Everything in the solo path PLUS:
+- The collaborator invite is accepted.
+- The private repo is cloned somewhere on your machine.
+- `me.json.challenge_path` is the absolute path of that clone.
+
+When you've done your applicable criteria, tell Claude **"done with stage 4"** and Claude will log it.
 
 ---
 
@@ -142,8 +152,8 @@ Some of these steps are surprisingly fiddly the first time. Don't push through a
 
 - **"`gh` command not found after install."** Path issue. Tell Claude your OS and Claude will help fix it.
 - **"Auth browser flow timed out."** Common. Run `gh auth login` again.
-- **"Permission denied when I clone."** Either the invite hasn't been accepted yet (check email), or your local gh is logged in as a different GitHub account than the one Ben invited (run `gh auth status` to check).
-- **"I lost the invite email."** Tell Claude your GitHub username. Claude will message Ben to re-send to the right username.
+- **"Permission denied when I clone."** Either the invite hasn't been accepted yet (check email), or your local gh is logged in as a different GitHub account than the one your engagement partner invited (run `gh auth status` to check).
+- **"I lost the invite email."** Tell Claude your GitHub username. Claude will help follow up with whoever sent you here.
 
 The lesson here isn't "do this perfectly the first time." It's "what does it feel like to break through a wall with Claude's help." Get to the other side, then mark the stage done.
 
@@ -159,6 +169,6 @@ You also now know that **private repos are normal**. Most real-world engineering
 
 ## Optional: go deeper
 
-- Run `gh repo list bnnichol-blip --limit 5` to see other repos in Ben's account you have access to.
 - Run `gh api user` to see your own GitHub profile as raw JSON.
+- Run `gh repo list <username> --limit 5` to see public repos in any account.
 - Read [cli.github.com/manual](https://cli.github.com/manual). The gh CLI has dozens of useful subcommands (`gh pr`, `gh issue`, `gh release`, etc.).
