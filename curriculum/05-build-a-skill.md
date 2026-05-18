@@ -12,7 +12,7 @@ This stage is doing double duty. You're learning how to author a skill, AND you'
 
 ## What a skill actually is
 
-A skill is a markdown file in `.claude/skills/<name>.md`. The frontmatter tells Claude when this skill fires. The body is the prompt itself, exactly as if you typed it yourself, except it triggers via `/<name>`.
+A skill is a markdown file named `SKILL.md` that lives inside `.claude/skills/<name>/`. The folder name becomes the slash command (`/<name>`). The frontmatter at the top of `SKILL.md` tells Claude how to describe the skill. The body is the prompt itself, exactly as if you typed it yourself, except it triggers via `/<name>`.
 
 Three things make a good skill:
 
@@ -26,13 +26,15 @@ Three things make a good skill:
 
 You're going to write a skill that wraps up your current Claude Code session. It will ask you three short questions, then save the answers as a markdown file in a `wraps/` folder. By the time you're at stage 09, you'll have a stack of these.
 
-### Step 1: Create the file
+### Step 1: Create the skill directory + file
 
-Open a text editor. Create a new file at:
+Project-local skills live in their own subdirectory inside `.claude/skills/`, with a file named `SKILL.md` inside. Create both:
 
 ```
-.claude/skills/wrap.md
+.claude/skills/wrap/SKILL.md
 ```
+
+(So: a `wrap/` folder inside `.claude/skills/`, then a `SKILL.md` file inside that folder. The folder name is what becomes the `/wrap` slash command.)
 
 ### Step 2: Write the skill
 
@@ -100,7 +102,7 @@ That's a real wrap. Tiny is fine. The point is the muscle.
 
 ## Exit criterion
 
-- `.claude/skills/wrap.md` exists in the repo.
+- `.claude/skills/wrap/SKILL.md` exists in the repo.
 - You restarted Claude and fired `/wrap`.
 - A real wrap file lives at `wraps/<today's-date>.md`.
 

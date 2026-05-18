@@ -19,7 +19,7 @@ Go term by term. Ask "got it?" between each. Don't dump all of them at once.
 
 A saved prompt that fires when you type `/<name>`. The unit of reuse on a team.
 
-- Example in this repo: `.claude/skills/cheat.md` (you're running it right now).
+- Example in this repo: `.claude/skills/cheat/SKILL.md` (you're running it right now).
 - Used in: stage 05 (you'll build one).
 - Gotcha: skills are project-local OR user-global (`~/.claude/skills/`). Different scopes for different uses.
 
@@ -61,13 +61,13 @@ What you type to invoke a skill or a built-in command (`/cheat`, `/clear`, `/exi
 
 - Example in this repo: `/cheat` ran me. Other slash commands include `/clear` (start a fresh context), `/exit` (leave Claude).
 - Used in: every stage.
-- Gotcha: not every slash command is a skill: `/clear` and `/exit` are built-in. Custom skills are markdown files in `.claude/skills/`.
+- Gotcha: not every slash command is a skill. `/clear` and `/exit` are built-in. Custom skills are SKILL.md files inside subdirectories of `.claude/skills/`.
 
 ### 7. `.claude/` directory
 
 The folder where project-local Claude Code config lives. Skills, hooks, settings.
 
-- Example in this repo: `.claude/skills/cheat.md`, `.claude/settings.local.json`, `.claude/hooks/`.
+- Example in this repo: `.claude/skills/cheat/SKILL.md`, `.claude/settings.local.json`, `.claude/hooks/`.
 - Used in: stages 05, 06, every time you add custom behavior.
 - Gotcha: `.claude/settings.local.json` is gitignored on purpose. Each team member generates their own. Don't try to share it.
 

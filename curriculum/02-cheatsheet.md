@@ -16,7 +16,7 @@ In the terminal, type:
 /cheat
 ```
 
-The `/cheat` skill will walk you through 7 terms one at a time, with the example from this repo for each one, and the stage where you'll meet it. Skill content lives at `.claude/skills/cheat.md` if you want to peek after.
+The `/cheat` skill will walk you through 7 terms one at a time, with the example from this repo for each one, and the stage where you'll meet it. Skill content lives at `.claude/skills/cheat/SKILL.md` if you want to peek after.
 
 ## Exit criterion
 

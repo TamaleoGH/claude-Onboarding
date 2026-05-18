@@ -15,7 +15,7 @@ The hook you build today reads your latest wrap file (from stage 05) and surface
 | | Skill | Hook |
 |---|---|---|
 | Trigger | You type `/<name>` | An event fires (session start, you submit a prompt, Claude uses a tool, session ends) |
-| Where it lives | `.claude/skills/<name>.md` | `.claude/settings.json` (`hooks:` block) |
+| Where it lives | `.claude/skills/<name>/SKILL.md` | `.claude/settings.json` (`hooks:` block) |
 | When to use | Reusable prompts the user wants to invoke | Behavior that should happen automatically, every time |
 
 The mental model: skills are tools in a drawer you reach for. Hooks are wires that fire on a schedule you set up once.
