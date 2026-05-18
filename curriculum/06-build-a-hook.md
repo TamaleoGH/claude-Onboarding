@@ -62,7 +62,7 @@ For macOS/Linux/Git-Bash, paste:
 #!/usr/bin/env bash
 # Surfaces the most recent wrap file (if any) so Claude knows where you left off.
 
-WRAPS_DIR="$(dirname "$(dirname "$(dirname "$(realpath "$0")")")")/wraps"
+WRAPS_DIR="${CLAUDE_PROJECT_DIR}/wraps"
 
 if [ ! -d "$WRAPS_DIR" ]; then
   exit 0  # No wraps yet, nothing to surface.
@@ -92,7 +92,7 @@ chmod +x .claude/hooks/surface-last-wrap.sh
 For Windows, create `.claude/hooks/surface-last-wrap.ps1` instead, with:
 
 ```powershell
-$WrapsDir = Join-Path (Split-Path $PSScriptRoot -Parent | Split-Path -Parent) "wraps"
+$WrapsDir = Join-Path $env:CLAUDE_PROJECT_DIR "wraps"
 
 if (-not (Test-Path $WrapsDir)) { exit 0 }
 
@@ -109,20 +109,23 @@ Get-Content $Latest.FullName
 
 ### Step 3: Wire the hook in settings.json
 
-Open `.claude/settings.local.json` (this is your local settings file, gitignored). If it's almost empty, replace its content with this. If it already has a `permissions` block, just add the `hooks` block alongside.
+Open (or create) `.claude/settings.json`. This is the PROJECT-SHARED settings file. Anything in here ships with the repo and applies to every learner who clones it. (The file `.claude/settings.local.json` is the personal-overrides file, gitignored. Hooks belong in `settings.json` so they actually travel with the kit.)
+
+Paste this content. If the file already exists with a `permissions` block, merge the `hooks` block in alongside.
 
 For macOS/Linux/Git-Bash:
 
 ```json
 {
-  "permissions": {
-    "allow": [],
-    "deny": []
-  },
   "hooks": {
     "SessionStart": [
       {
-        "command": ".claude/hooks/surface-last-wrap.sh"
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/surface-last-wrap.sh"
+          }
+        ]
       }
     ]
   }
@@ -133,35 +136,41 @@ For Windows (PowerShell variant):
 
 ```json
 {
-  "permissions": {
-    "allow": [],
-    "deny": []
-  },
   "hooks": {
     "SessionStart": [
       {
-        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .claude\\hooks\\surface-last-wrap.ps1"
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"${CLAUDE_PROJECT_DIR}\\.claude\\hooks\\surface-last-wrap.ps1\""
+          }
+        ]
       }
     ]
   }
 }
 ```
 
+**About the schema:** Claude Code's hook config requires three levels of nesting. The outer `hooks` object groups events (`SessionStart`, `PreToolUse`, etc.). Each event takes an array of matcher groups. Each matcher group has its own `hooks` array of handlers. Each handler specifies `type` (`"command"` here) and `command` (the actual shell invocation). The matcher field is optional for SessionStart. Omit it to fire on every session start.
+
+`${CLAUDE_PROJECT_DIR}` is an env var Claude Code sets to the project root, so the path works regardless of where you invoke `claude` from.
+
 ### Step 4: Restart Claude and watch it fire
 
 Type `/exit`. Then `claude`. The hook fires before Claude greets you. You should see your most recent wrap appear in Claude's first response, in the form of "Picking up from last session" plus the file contents.
 
 If you don't see it, the hook isn't firing. Common causes:
-- Script not executable (run `chmod +x` again).
-- Path mismatch in settings.json (use forward slashes on Mac/Linux, backslashes on Windows).
-- Script errors silently. Run it manually first (`./.claude/hooks/surface-last-wrap.sh`) to see if it outputs anything.
+- **Schema mismatch.** The most common silent-failure case. Compare your `settings.json` block exactly against the template above. The three-level nesting (`SessionStart` array → matcher group → `hooks` array → handler) is opinionated. A flat `{"command": "..."}` looks plausible but won't fire.
+- Script not executable (run `chmod +x` again on Mac/Linux).
+- Script errors silently. Run it manually first (`./.claude/hooks/surface-last-wrap.sh` on Mac/Linux, or directly invoke the .ps1 on Windows) to see if it outputs anything.
+- `${CLAUDE_PROJECT_DIR}` not set. This env var is set by Claude Code at session start; if you're testing the script outside Claude, hardcode the repo path temporarily to debug.
 
 ---
 
 ## Exit criterion
 
 - The hook script exists at `.claude/hooks/surface-last-wrap.sh` (or `.ps1`).
-- The script is referenced in `.claude/settings.local.json` under a `SessionStart` block.
+- The script is referenced in `.claude/settings.json` (NOT `settings.local.json`) under a `SessionStart` block, using the three-level nested schema.
 - You restarted Claude and saw your last wrap surface automatically at session start.
 
 When you've done that, tell Claude **"done with stage 6"** and Claude will log it.
