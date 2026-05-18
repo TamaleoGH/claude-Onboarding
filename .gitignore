@@ -1,0 +1,33 @@
+# User-specific progress state
+me.json
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Editor junk
+.vscode/
+.idea/
+
+# Node / build (if Stage 10 deploys end up here)
+node_modules/
+dist/
+.next/
+.vercel/
+
+# Python (if anyone wires Python into their challenge)
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Environment + secrets. NEVER commit these
+.env
+.env.local
+.env.*
+*.token
+*.key
+secrets/
