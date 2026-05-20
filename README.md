@@ -44,3 +44,7 @@ Ask Claude. Seriously. The tool teaches the tool. If Claude can't unblock you, m
 Built by Ben Nichol at [Lefty and Writey LLC](https://leftyandwritey.com). Open source, MIT-licensed.
 
 Let's go.
+Leo, 26/05/20
+Leonardo 05/20/26
+
+
